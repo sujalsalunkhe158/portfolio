@@ -157,6 +157,83 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+
+  // Continuous scroll-linked portrait choreography.
+  const movingPortrait = document.getElementById("scrolling-portrait");
+  const pageSections = Array.from(document.querySelectorAll("main section[id]"));
+  const pageNavLinks = document.querySelectorAll(".navbar nav a");
+  if (movingPortrait && pageSections.length) {
+    const poses = {
+      home:          { right: 3.5, x: 0,   y: 0,   scale: .96, rotate: 0 },
+      about:         { right: 2.5, x: -8,  y: -8,  scale: .92, rotate: -.4 },
+      projects:      { right: 1.5, x: 0,   y: 8,   scale: .86, rotate: .3 },
+      achievements:  { right: 3.5, x: 12,  y: -4,  scale: .88, rotate: -.3 },
+      leadership:    { right: 2.0, x: -5,  y: 4,   scale: .9,  rotate: .2 },
+      events:        { right: 3.0, x: 8,   y: -6,  scale: .86, rotate: -.2 },
+      certifications:{ right: 1.8, x: -6,  y: 5,   scale: .88, rotate: .25 },
+      orbit:         { right: 3.0, x: 10,  y: -8,  scale: .86, rotate: -.25 },
+      skills:        { right: 2.0, x: -5,  y: 2,   scale: .9,  rotate: .2 },
+      contact:       { right: 4.0, x: 0,   y: 0,   scale: .82, rotate: 0 }
+    };
+    const defaultPose = poses.home;
+    let sectionStops = [];
+    let lastActive = "";
+    let ticking = false;
+    const clamp01 = value => Math.max(0, Math.min(1, value));
+    const smooth = value => { const t=clamp01(value); return t*t*(3-2*t); };
+    const mix = (a,b,t) => a+(b-a)*t;
+    const refreshStops = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      sectionStops = pageSections.map(section => ({
+        id: section.id,
+        at: clamp01((section.getBoundingClientRect().top + window.scrollY) / maxScroll),
+        pose: poses[section.id] || defaultPose
+      }));
+      if (!sectionStops.length || sectionStops[0].id !== "home") {
+        sectionStops.unshift({id:"home",at:0,pose:defaultPose});
+      }
+    };
+    const paintPortrait = () => {
+      ticking = false;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = clamp01(window.scrollY / maxScroll);
+      let left = sectionStops[0] || {at:0,pose:defaultPose,id:"home"};
+      let right = sectionStops[sectionStops.length-1] || left;
+      for(let i=0;i<sectionStops.length-1;i++){
+        if(progress >= sectionStops[i].at && progress <= sectionStops[i+1].at){
+          left=sectionStops[i]; right=sectionStops[i+1]; break;
+        }
+      }
+      const span = Math.max(.0001,right.at-left.at);
+      const t = smooth((progress-left.at)/span);
+      const pose = {};
+      ["right","x","y","scale","rotate"].forEach(key=>pose[key]=mix(left.pose[key],right.pose[key],t));
+      movingPortrait.style.setProperty("--portrait-right",pose.right+"vw");
+      movingPortrait.style.setProperty("--portrait-x",pose.x+"px");
+      movingPortrait.style.setProperty("--portrait-y",pose.y+"px");
+      movingPortrait.style.setProperty("--portrait-scale",pose.scale);
+      movingPortrait.style.setProperty("--portrait-rotate",pose.rotate+"deg");
+      // Active section and navigation follow the same scroll position.
+      const marker = window.scrollY + window.innerHeight*.38;
+      let active = pageSections[0]?.id || "home";
+      for(const section of pageSections){
+        if(section.offsetTop <= marker) active=section.id;
+      }
+      if(active !== lastActive){
+        lastActive=active;
+        document.body.dataset.activeSection=active;
+        pageNavLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+active));
+      }
+    };
+    const requestPaint = () => { if(!ticking){ticking=true;requestAnimationFrame(paintPortrait);} };
+    refreshStops();
+    paintPortrait();
+    window.addEventListener("scroll",requestPaint,{passive:true});
+    window.addEventListener("resize",()=>{refreshStops();requestPaint();},{passive:true});
+    window.addEventListener("load",()=>{refreshStops();requestPaint();},{once:true});
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{refreshStops();requestPaint();});
+  }
+
   // Current year in footer
   const footer = document.querySelector("footer p");
   if (footer) footer.textContent = `© ${new Date().getFullYear()} SUJAL SALUNKHE`;
