@@ -549,3 +549,43 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.certificate-grid .achievement-card {
+    overflow: hidden;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.certificate-grid img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.certificate-grid h3 {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .certificate-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+}
