@@ -146,45 +146,53 @@ document.addEventListener("DOMContentLoaded", () => {
       // Full-body animated WebP is the character source; GSAP moves the whole character
       // between story scenes. Use only numeric transform values so ScrollTrigger can scrub.
       if (character) {
-        const leftTravel = () => {
-          const width = character.getBoundingClientRect().width || innerWidth * .21;
-          const right = Math.max(0, Math.min(42, innerWidth * .026));
-          return -(innerWidth - width - right - innerWidth * .035);
-        };
-        const centerTravel = () => {
-          const width = character.getBoundingClientRect().width || innerWidth * .21;
-          const right = Math.max(0, Math.min(42, innerWidth * .026));
-          return -(innerWidth / 2 - width / 2 - (innerWidth - right - width));
-        };
-        gsap.set(character, { x: 0, y: 0, scale: 1, rotation: 0, transformOrigin: "50% 100%", force3D: true });
-
-        const sceneTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: "main",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1.1,
-            invalidateOnRefresh: true
-          }
+        const media = gsap.matchMedia();
+        media.add("(min-width: 761px)", () => {
+          const rightShift = 0;
+          const leftShift = () => {
+            const width = character.getBoundingClientRect().width || innerWidth * .21;
+            const right = Math.max(0, Math.min(42, innerWidth * .026));
+            return -(innerWidth - width - right - innerWidth * .035);
+          };
+          const centerShift = () => {
+            const width = character.getBoundingClientRect().width || innerWidth * .21;
+            const right = Math.max(0, Math.min(42, innerWidth * .026));
+            return -(innerWidth / 2 - width / 2 - (innerWidth - right - width));
+          };
+          const scene = {
+            home:          {x:rightShift, scale:1,    y:0,   rotation:0},
+            about:         {x:leftShift,  scale:.94, y:-8,  rotation:-.6},
+            projects:      {x:rightShift, scale:.88, y:4,   rotation:.5},
+            achievements:  {x:leftShift,  scale:.86, y:-5,  rotation:-.5},
+            leadership:    {x:rightShift, scale:.88, y:3,   rotation:.4},
+            events:        {x:leftShift,  scale:.84, y:-6,  rotation:-.5},
+            certifications:{x:rightShift, scale:.86, y:2,   rotation:.4},
+            orbit:         {x:leftShift,  scale:.82, y:-5,  rotation:-.4},
+            skills:        {x:rightShift, scale:.84, y:0,   rotation:.3},
+            contact:       {x:centerShift,scale:.78, y:-4,  rotation:0}
+          };
+          gsap.set(character,{x:0,y:0,scale:1,rotation:0,transformOrigin:"50% 100%",force3D:true});
+          // Every scene gets its own ScrollTrigger, so movement lines up with the
+          // real section boundaries instead of arbitrary percentages of page height.
+          sections.forEach(section=>{
+            const pose=scene[section.id];
+            if(!pose || section.id==="home") return;
+            gsap.to(character,{
+              x:pose.x,y:pose.y,scale:pose.scale,rotation:pose.rotation,
+              ease:"none",
+              scrollTrigger:{
+                trigger:section,start:"top 84%",end:"top 36%",
+                scrub:1.05,invalidateOnRefresh:true
+              }
+            });
+          });
+          return () => {
+            gsap.killTweensOf(character);
+            gsap.set(character,{clearProps:"transform"});
+          };
         });
-        sceneTimeline
-          .to(character, { x: leftTravel, y: -8, scale: .93, rotation: -.7, duration: .12, ease: "none" })
-          .to(character, { x: 0, y: 4, scale: .89, rotation: .5, duration: .14, ease: "none" })
-          .to(character, { x: leftTravel, y: -5, scale: .87, rotation: -.5, duration: .14, ease: "none" })
-          .to(character, { x: 0, y: 2, scale: .88, rotation: .5, duration: .14, ease: "none" })
-          .to(character, { x: leftTravel, y: -5, scale: .85, rotation: -.5, duration: .13, ease: "none" })
-          .to(character, { x: 0, y: 0, scale: .85, rotation: 0, duration: .13, ease: "none" })
-          .to(character, { x: centerTravel, y: -4, scale: .8, rotation: 0, duration: .10, ease: "none" });
-
-        // Mobile: reserve the text column and soften the character; no cross-screen sweep.
-        ScrollTrigger.matchMedia({
-          "(max-width: 760px)": () => {
-            sceneTimeline.scrollTrigger.disable();
-            gsap.set(character, { clearProps: "transform" });
-          },
-          "(min-width: 761px)": () => {
-            sceneTimeline.scrollTrigger.enable();
-          }
+        media.add("(max-width: 760px)",()=>{
+          gsap.set(character,{clearProps:"transform"});
         });
       }
 
