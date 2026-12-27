@@ -35,12 +35,12 @@ document.addEventListener("DOMContentLoaded",()=>{
      {id:"skills",align:"left",scale:.98,rotation:-.35,y:0},
      {id:"contact",align:"center",scale:1.08,rotation:0,y:0}
     ];
-    const actorWidth=()=>actor.getBoundingClientRect().width;
     const xFor=align=>{
-     const rect=actor.getBoundingClientRect(),w=rect.width;
+     const w=actor.offsetWidth;
+     const baseLeft=innerWidth-w-(parseFloat(getComputedStyle(actor).right)||0);
      const target=align==="left"?innerWidth*.045:
       align==="center"?(innerWidth-w)/2:innerWidth-w-innerWidth*.045;
-     return target-rect.left;
+     return target-baseLeft;
     };
     let stops=[];
     const measure=()=>{
