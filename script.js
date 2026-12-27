@@ -154,11 +154,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const right = Math.max(0, Math.min(42, innerWidth * .026));
             return -(innerWidth - width - right - innerWidth * .035);
           };
-          const centerShift = () => {
-            const width = character.getBoundingClientRect().width || innerWidth * .21;
-            const right = Math.max(0, Math.min(42, innerWidth * .026));
-            return -(innerWidth / 2 - width / 2 - (innerWidth - right - width));
-          };
           const scene = {
             home:          {x:rightShift, scale:1,    y:0,   rotation:0},
             about:         {x:leftShift,  scale:.94, y:-8,  rotation:-.6},
@@ -169,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
             certifications:{x:rightShift, scale:.86, y:2,   rotation:.4},
             orbit:         {x:leftShift,  scale:.82, y:-5,  rotation:-.4},
             skills:        {x:rightShift, scale:.84, y:0,   rotation:.3},
-            contact:       {x:centerShift,scale:.78, y:-4,  rotation:0}
+            contact:       {x:rightShift, scale:.82, y:0,   rotation:0}
           };
           gsap.set(character,{x:0,y:0,scale:1,rotation:0,transformOrigin:"50% 100%",force3D:true});
           // Every scene gets its own ScrollTrigger, so movement lines up with the
