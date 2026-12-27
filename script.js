@@ -88,24 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach(section => sectionObserver.observe(section));
   }
 
-  // One section observer drives navigation and portrait choreography.
-  const sections = document.querySelectorAll("main section[id]");
-  const navLinks = document.querySelectorAll(".navbar nav a");
-  document.body.dataset.activeSection = "home";
-  if ("IntersectionObserver" in window) {
-    const ratios = new Map();
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => ratios.set(entry.target.id, entry.intersectionRatio));
-      let activeId = "home", highest = 0;
-      ratios.forEach((ratio, id) => {
-        if (ratio > highest) { highest = ratio; activeId = id; }
-      });
-      document.body.dataset.activeSection = activeId;
-      navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + activeId));
-    }, { threshold: [0, .12, .25, .4, .55, .7], rootMargin: "-14% 0px -14% 0px" });
-    sections.forEach(section => sectionObserver.observe(section));
-  }
-
   // Certificate image lightbox
   const certificateButtons = document.querySelectorAll("[data-certificate-image]");
   if (certificateButtons.length) {
