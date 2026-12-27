@@ -1050,3 +1050,12 @@ footer {
         gap: 30px;
     }
 }
+
+
+/* Keep project cards clean without status badges */
+.project-topline {
+    justify-content: flex-start;
+}
+.project-status {
+    display: none !important;
+}
