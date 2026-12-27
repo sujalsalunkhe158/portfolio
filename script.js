@@ -169,6 +169,25 @@ document.addEventListener("DOMContentLoaded", () => {
     portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
   }
 
+
+  // Move the same transparent full-body portrait between page sections.
+  const floatingPortrait = document.getElementById("scrolling-portrait");
+  const choreographySections = document.querySelectorAll("main section[id]");
+  if (floatingPortrait && "IntersectionObserver" in window) {
+    const sectionVisibility = new Map();
+    const portraitObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => sectionVisibility.set(entry.target.id, entry.intersectionRatio));
+      let activeId = "", highest = 0;
+      sectionVisibility.forEach((ratio, id) => {
+        if (ratio > highest) { highest = ratio; activeId = id; }
+      });
+      if (activeId) document.body.dataset.activeSection = activeId;
+    }, { threshold: [0, .15, .3, .45, .6, .75], rootMargin: "-12% 0px -12% 0px" });
+    choreographySections.forEach(section => portraitObserver.observe(section));
+  } else if (floatingPortrait) {
+    document.body.dataset.activeSection = "home";
+  }
+
   // Current year in footer
   const footer = document.querySelector("footer p");
   if (footer) footer.textContent = `© ${new Date().getFullYear()} SUJAL SALUNKHE`;
