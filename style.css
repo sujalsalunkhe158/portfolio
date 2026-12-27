@@ -1818,3 +1818,40 @@ html{scroll-behavior:smooth}
  #scrolling-portrait.scrolling-portrait{will-change:auto!important}
  .custom-cursor{display:none!important}
 }
+
+/* Reference scene composition: the page makes room for the moving character */
+#about{min-height:100svh}
+#about .about-layout{display:flex;flex-direction:column;width:min(68%,900px);max-width:none;margin-left:auto;gap:34px}
+#about .about-intro{max-width:760px}
+#about .about-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#about .about-detail{padding-top:18px}
+#about .about-stats{width:min(68%,900px);margin:48px 0 0 auto;justify-content:space-between}
+#projects>.eyebrow,#projects>h2,#projects>.projects-intro{max-width:68%;position:relative;z-index:2}
+#projects .project-grid{width:min(68%,980px);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;z-index:2}
+#projects .project-wide{grid-column:span 2}
+#achievements>.eyebrow,#achievements>h2,#achievements>.projects-intro{margin-left:25%;max-width:68%}
+#achievements .milestone-grid{margin-left:25%;width:68%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#leadership .leadership-layout{width:min(70%,1000px);max-width:none}
+#leadership .leadership-note{max-width:68%}
+#events>.eyebrow,#events>h2,#events>.skill-list{margin-left:25%;max-width:68%}
+#certifications>.eyebrow,#certifications>h2,#certifications>.certifications-intro{max-width:68%}
+#certifications .certificate-grid{width:68%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#orbit{grid-template-columns:1fr;display:block;padding-left:27vw}
+#orbit .orbit-heading{max-width:740px}
+#orbit .orbit-stage{width:min(100%,620px);margin:35px auto 0}
+#skills>.eyebrow,#skills>h2,#skills>.skill-list{max-width:68%}
+#contact h2,#contact>.eyebrow,#contact>p,#contact .social-links{max-width:70%}
+@media(max-width:760px){
+ #about .about-layout,#about .about-stats{width:100%;margin-left:0}
+ #about .about-details{grid-template-columns:1fr}
+ #projects>.eyebrow,#projects>h2,#projects>.projects-intro,#projects .project-grid,
+ #achievements>.eyebrow,#achievements>h2,#achievements>.projects-intro,#achievements .milestone-grid,
+ #leadership .leadership-layout,#leadership .leadership-note,
+ #events>.eyebrow,#events>h2,#events>.skill-list,
+ #certifications>.eyebrow,#certifications>h2,#certifications>.certifications-intro,#certifications .certificate-grid,
+ #skills>.eyebrow,#skills>h2,#skills>.skill-list,
+ #contact h2,#contact>.eyebrow,#contact>p,#contact .social-links{margin-left:0;width:100%;max-width:100%}
+ #projects .project-wide{grid-column:auto}
+ #orbit{padding-left:7vw}
+ #orbit .orbit-stage{max-width:100%}
+}
