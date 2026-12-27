@@ -123,6 +123,38 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+
+  // Animated opening counter and loader exit.
+  const loader = document.querySelector(".intro-loader");
+  if (loader) {
+    const counter = loader.querySelector(".intro-loader-number");
+    const started = performance.now();
+    const duration = reduceMotion ? 0 : 1450;
+    const countTick = now => {
+      const t = duration ? Math.min((now-started)/duration,1) : 1;
+      counter.textContent = String(Math.round(100*(1-Math.pow(1-t,3))));
+      if(t<1) requestAnimationFrame(countTick);
+      else window.setTimeout(()=>loader.classList.add("is-done"), reduceMotion?0:350);
+    };
+    requestAnimationFrame(countTick);
+  }
+  // Count-up cards when visible, plus animate the decorative progress bar.
+  const countCards = document.querySelectorAll(".number-cards [data-count-to]");
+  const countCard = el => {
+    const target = Number(el.dataset.countTo);
+    if(reduceMotion){el.textContent=String(target);return;}
+    const start=performance.now(), dur=1300;
+    const tick=now=>{const t=Math.min((now-start)/dur,1);el.textContent=String(Math.round(target*(1-Math.pow(1-t,3))));if(t<1)requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);
+  };
+  if("IntersectionObserver" in window){
+    const statsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){if(entry.target.matches("[data-count-to]"))countCard(entry.target);else entry.target.classList.add("is-visible");statsObserver.unobserve(entry.target);}
+    }),{threshold:.35});
+    countCards.forEach(el=>statsObserver.observe(el));
+    const bar=document.querySelector(".number-strip-bar");if(bar)statsObserver.observe(bar);
+  } else countCards.forEach(countCard);
+
   // Gentle pointer parallax on the portrait (disabled for touch/reduced-motion).
   const portrait = document.querySelector(".hero-portrait-wrap");
   if (portrait && !reduceMotion && window.matchMedia("(pointer:fine)").matches) {
