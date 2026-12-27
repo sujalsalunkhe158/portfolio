@@ -892,3 +892,161 @@ footer {
         min-height: 0;
     }
 }
+
+
+/* MILESTONES & LEADERSHIP UPGRADE */
+.milestones-intro {
+    max-width: 650px;
+    margin: -10px 0 42px;
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.milestone-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    border-top: 1px solid #c9c5be;
+}
+
+.milestone-grid .achievement-card {
+    min-width: 0;
+    padding: 28px 0 32px;
+    border: 0;
+    border-bottom: 1px solid #c9c5be;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.milestone-grid .milestone-featured {
+    grid-row: span 2;
+}
+
+.milestone-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.milestone-grid .achievement-card h3 {
+    margin: 24px 0 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -1.2px;
+}
+
+.milestone-grid .achievement-card p {
+    max-width: 560px;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.milestone-number {
+    display: block;
+    margin-top: 38px;
+    color: var(--red);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(44px, 6vw, 72px);
+    letter-spacing: -3px;
+}
+
+.milestone-number small {
+    display: block;
+    margin-top: 6px;
+    color: #777;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.leadership {
+    background: #171717;
+    color: #f5f3ee;
+}
+
+.leadership .eyebrow {
+    color: #aaa;
+}
+
+.leadership-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+    gap: clamp(40px, 8vw, 110px);
+    align-items: center;
+}
+
+.leadership-copy h2 {
+    margin-bottom: 28px;
+}
+
+.leadership-copy h2 span {
+    color: var(--red);
+}
+
+.leadership-copy p {
+    max-width: 620px;
+    color: #bcbab5;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.leadership-copy p.leadership-lead {
+    color: #fff;
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.55;
+}
+
+.leadership-facts {
+    border-top: 1px solid #484848;
+}
+
+.leadership-facts > div {
+    padding: 22px 0;
+    border-bottom: 1px solid #484848;
+}
+
+.leadership-facts strong {
+    display: block;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 5vw, 62px);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.leadership-facts span {
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.leadership-note {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #484848;
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: .3px;
+}
+
+@media (max-width: 768px) {
+    .milestone-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .milestone-grid .milestone-featured {
+        grid-row: auto;
+    }
+    .leadership-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+}
