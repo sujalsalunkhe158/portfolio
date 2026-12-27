@@ -1499,45 +1499,44 @@ body { background:var(--deep); }
 .scrolling-portrait{
  position:fixed;z-index:4;pointer-events:none;user-select:none;
  width:clamp(210px,27vw,390px);height:min(88vh,900px);
- object-fit:contain;object-position:center bottom;
- right:5vw;bottom:0;
- opacity:0;transform:translate3d(9vw,35px,0) scale(.94);
+ object-fit:contain;object-position:center bottom;bottom:0;
+ opacity:0;
  transform-origin:center bottom;
  transition:opacity .55s ease,transform .85s cubic-bezier(.2,.8,.2,1),left .85s cubic-bezier(.2,.8,.2,1),right .85s cubic-bezier(.2,.8,.2,1);
  filter:drop-shadow(0 18px 35px rgba(0,0,0,.18));
 }
-body[data-active-section="home"] .scrolling-portrait{opacity:1;right:5vw;transform:translate3d(0,0,0) scale(1)}
-body[data-active-section="about"] .scrolling-portrait{opacity:1;left:3vw;right:auto;transform:translate3d(0,0,0) scale(.96)}
-body[data-active-section="projects"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(1.02)}
-body[data-active-section="achievements"] .scrolling-portrait{opacity:1;left:5vw;right:auto;transform:translate3d(0,0,0) scale(.9)}
-body[data-active-section="leadership"] .scrolling-portrait{opacity:1;left:auto;right:4vw;transform:translate3d(0,0,0) scale(1)}
-body[data-active-section="events"] .scrolling-portrait{opacity:1;left:3vw;right:auto;transform:translate3d(0,0,0) scale(.93)}
-body[data-active-section="certifications"] .scrolling-portrait{opacity:1;left:auto;right:4vw;transform:translate3d(0,0,0) scale(.98)}
-body[data-active-section="orbit"] .scrolling-portrait{opacity:1;left:4vw;right:auto;transform:translate3d(0,0,0) scale(.9)}
-body[data-active-section="skills"] .scrolling-portrait{opacity:1;left:auto;right:4vw;transform:translate3d(0,0,0) scale(.95)}
-body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.82)}
+body[data-active-section="home"] .scrolling-portrait{opacity:1;}
+body[data-active-section="about"] .scrolling-portrait{opacity:1;}
+body[data-active-section="projects"] .scrolling-portrait{opacity:1;}
+body[data-active-section="achievements"] .scrolling-portrait{opacity:1;}
+body[data-active-section="leadership"] .scrolling-portrait{opacity:1;}
+body[data-active-section="events"] .scrolling-portrait{opacity:1;}
+body[data-active-section="certifications"] .scrolling-portrait{opacity:1;}
+body[data-active-section="orbit"] .scrolling-portrait{opacity:1;}
+body[data-active-section="skills"] .scrolling-portrait{opacity:1;}
+body[data-active-section="contact"] .scrolling-portrait{opacity:1;}
 @media(max-width:760px){
- .scrolling-portrait{width:clamp(145px,43vw,235px);height:58vh;right:0;opacity:.32}
- body[data-active-section] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.88);opacity:.3}
- body[data-active-section="contact"] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.8);opacity:.24}
+ .scrolling-portrait{width:clamp(145px,43vw,235px);height:58vh;opacity:.32}
+ body[data-active-section] .scrolling-portrait{opacity:.3}
+ body[data-active-section="contact"] .scrolling-portrait{opacity:.24}
 }
 @media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none}}
 
 /* Transparent portrait scroll choreography */
 .reference-hero .hero-portrait-wrap{display:none!important}
 .reference-hero .hero-main{grid-template-columns:1fr!important;max-width:100%}
-.scrolling-portrait{width:clamp(230px,26vw,390px);height:min(88vh,940px);object-fit:contain;object-position:center bottom;opacity:0;right:4vw;bottom:0;z-index:8;mix-blend-mode:normal;will-change:transform,opacity,left,right}
-body[data-active-section="home"] .scrolling-portrait{opacity:1;right:5vw;left:auto;transform:translate3d(0,0,0) scale(1)}
-body[data-active-section="about"] .scrolling-portrait{opacity:1;left:2vw;right:auto;transform:translate3d(0,0,0) scale(.94)}
-body[data-active-section="projects"] .scrolling-portrait{opacity:1;left:auto;right:2vw;transform:translate3d(0,0,0) scale(1.02)}
-body[data-active-section="achievements"] .scrolling-portrait{opacity:1;left:4vw;right:auto;transform:translate3d(0,0,0) scale(.9)}
-body[data-active-section="leadership"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(.98)}
-body[data-active-section="events"] .scrolling-portrait{opacity:1;left:2vw;right:auto;transform:translate3d(0,0,0) scale(.92)}
-body[data-active-section="certifications"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(.96)}
-body[data-active-section="orbit"] .scrolling-portrait{opacity:1;left:2vw;right:auto;transform:translate3d(0,0,0) scale(.9)}
-body[data-active-section="skills"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(.94)}
-body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.82)}
-@media(max-width:760px){.scrolling-portrait{width:clamp(150px,42vw,235px);height:56vh;right:0;opacity:0}body[data-active-section] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.88);opacity:.34}body[data-active-section="contact"] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.8);opacity:.26}.reference-hero .hero-main{grid-template-columns:1fr!important}}
+.scrolling-portrait{width:clamp(230px,26vw,390px);height:min(88vh,940px);object-fit:contain;object-position:center bottom;opacity:0;bottom:0;z-index:8;mix-blend-mode:normal;will-change:transform,opacity,left,right}
+body[data-active-section="home"] .scrolling-portrait{opacity:1;}
+body[data-active-section="about"] .scrolling-portrait{opacity:1;}
+body[data-active-section="projects"] .scrolling-portrait{opacity:1;}
+body[data-active-section="achievements"] .scrolling-portrait{opacity:1;}
+body[data-active-section="leadership"] .scrolling-portrait{opacity:1;}
+body[data-active-section="events"] .scrolling-portrait{opacity:1;}
+body[data-active-section="certifications"] .scrolling-portrait{opacity:1;}
+body[data-active-section="orbit"] .scrolling-portrait{opacity:1;}
+body[data-active-section="skills"] .scrolling-portrait{opacity:1;}
+body[data-active-section="contact"] .scrolling-portrait{opacity:1;}
+@media(max-width:760px){.scrolling-portrait{width:clamp(150px,42vw,235px);height:56vh;opacity:0}body[data-active-section] .scrolling-portrait{opacity:.34}body[data-active-section="contact"] .scrolling-portrait{opacity:.26}.reference-hero .hero-main{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none!important}}
 
 /* Final portrait layering and hero composition */
@@ -1556,16 +1555,16 @@ body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right
   height:min(78vh,780px);
   transition:opacity .45s ease,transform .9s cubic-bezier(.22,.75,.2,1),left .9s cubic-bezier(.22,.75,.2,1),right .9s cubic-bezier(.22,.75,.2,1);
 }
-body[data-active-section="home"] .scrolling-portrait{right:4vw;left:auto;transform:translate3d(0,0,0) scale(1)}
-body[data-active-section="about"] .scrolling-portrait{right:3vw;left:auto;transform:translate3d(0,0,0) scale(.9)}
-body[data-active-section="projects"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.88)}
-body[data-active-section="achievements"] .scrolling-portrait{left:2vw;right:auto;transform:translate3d(0,0,0) scale(.86)}
-body[data-active-section="leadership"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.9)}
-body[data-active-section="events"] .scrolling-portrait{left:2vw;right:auto;transform:translate3d(0,0,0) scale(.84)}
-body[data-active-section="certifications"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.86)}
-body[data-active-section="orbit"] .scrolling-portrait{left:2vw;right:auto;transform:translate3d(0,0,0) scale(.84)}
-body[data-active-section="skills"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.86)}
-body[data-active-section="contact"] .scrolling-portrait{left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.78)}
+body[data-active-section="home"] .scrolling-portrait{}
+body[data-active-section="about"] .scrolling-portrait{}
+body[data-active-section="projects"] .scrolling-portrait{}
+body[data-active-section="achievements"] .scrolling-portrait{}
+body[data-active-section="leadership"] .scrolling-portrait{}
+body[data-active-section="events"] .scrolling-portrait{}
+body[data-active-section="certifications"] .scrolling-portrait{}
+body[data-active-section="orbit"] .scrolling-portrait{}
+body[data-active-section="skills"] .scrolling-portrait{}
+body[data-active-section="contact"] .scrolling-portrait{}
 /* Keep text and counters readable when the person occupies the left edge. */
 body[data-active-section="achievements"] .achievement-grid,
 body[data-active-section="events"] .events-grid,
@@ -1580,10 +1579,10 @@ body[data-active-section="events"] .events-grid{padding-left:clamp(130px,18vw,23
  body[data-active-section="projects"] .scrolling-portrait,
  body[data-active-section="leadership"] .scrolling-portrait,
  body[data-active-section="certifications"] .scrolling-portrait,
- body[data-active-section="skills"] .scrolling-portrait{right:0;left:auto;opacity:.25}
+ body[data-active-section="skills"] .scrolling-portrait{opacity:.25}
  body[data-active-section="achievements"] .scrolling-portrait,
  body[data-active-section="events"] .scrolling-portrait,
- body[data-active-section="orbit"] .scrolling-portrait{left:0;right:auto;opacity:.25}
+ body[data-active-section="orbit"] .scrolling-portrait{opacity:.25}
  body[data-active-section="achievements"] .achievement-grid,
  body[data-active-section="events"] .events-grid,
  body[data-active-section="orbit"] .orbit-heading{padding-left:0}
@@ -1594,22 +1593,22 @@ body[data-active-section="events"] .events-grid{padding-left:clamp(130px,18vw,23
 /* Portrait choreography refinement — keep copy and data readable */
 .reference-hero .hero-copy{max-width:62%;padding-right:2vw}
 .scrolling-portrait{width:clamp(185px,21vw,300px);height:min(76vh,760px);transition:opacity .45s ease,transform .9s cubic-bezier(.22,.75,.2,1),left .9s cubic-bezier(.22,.75,.2,1),right .9s cubic-bezier(.22,.75,.2,1)}
-body[data-active-section="home"] .scrolling-portrait{right:4vw;left:auto;transform:translate3d(0,0,0) scale(1)}
-body[data-active-section="about"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.88)}
-body[data-active-section="projects"] .scrolling-portrait{right:1vw;left:auto;transform:translate3d(0,0,0) scale(.82)}
-body[data-active-section="achievements"] .scrolling-portrait{left:1vw;right:auto;transform:translate3d(0,0,0) scale(.82)}
-body[data-active-section="leadership"] .scrolling-portrait{right:1vw;left:auto;transform:translate3d(0,0,0) scale(.84)}
-body[data-active-section="events"] .scrolling-portrait{left:1vw;right:auto;transform:translate3d(0,0,0) scale(.8)}
-body[data-active-section="certifications"] .scrolling-portrait{right:1vw;left:auto;transform:translate3d(0,0,0) scale(.82)}
-body[data-active-section="orbit"] .scrolling-portrait{left:1vw;right:auto;transform:translate3d(0,0,0) scale(.8)}
-body[data-active-section="skills"] .scrolling-portrait{right:1vw;left:auto;transform:translate3d(0,0,0) scale(.82)}
-body[data-active-section="contact"] .scrolling-portrait{left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.76)}
+body[data-active-section="home"] .scrolling-portrait{}
+body[data-active-section="about"] .scrolling-portrait{}
+body[data-active-section="projects"] .scrolling-portrait{}
+body[data-active-section="achievements"] .scrolling-portrait{}
+body[data-active-section="leadership"] .scrolling-portrait{}
+body[data-active-section="events"] .scrolling-portrait{}
+body[data-active-section="certifications"] .scrolling-portrait{}
+body[data-active-section="orbit"] .scrolling-portrait{}
+body[data-active-section="skills"] .scrolling-portrait{}
+body[data-active-section="contact"] .scrolling-portrait{}
 .number-cards{position:relative;z-index:10}.number-cards article{position:relative;z-index:10}
 @media(max-width:760px){
  .reference-hero .hero-copy{max-width:100%;padding-right:0}
  .scrolling-portrait{width:clamp(140px,34vw,195px);height:46vh}
- body[data-active-section="about"] .scrolling-portrait,body[data-active-section="projects"] .scrolling-portrait,body[data-active-section="leadership"] .scrolling-portrait,body[data-active-section="certifications"] .scrolling-portrait,body[data-active-section="skills"] .scrolling-portrait{right:0;left:auto;opacity:.22}
- body[data-active-section="achievements"] .scrolling-portrait,body[data-active-section="events"] .scrolling-portrait,body[data-active-section="orbit"] .scrolling-portrait{left:0;right:auto;opacity:.22}
+ body[data-active-section="about"] .scrolling-portrait,body[data-active-section="projects"] .scrolling-portrait,body[data-active-section="leadership"] .scrolling-portrait,body[data-active-section="certifications"] .scrolling-portrait,body[data-active-section="skills"] .scrolling-portrait{opacity:.22}
+ body[data-active-section="achievements"] .scrolling-portrait,body[data-active-section="events"] .scrolling-portrait,body[data-active-section="orbit"] .scrolling-portrait{opacity:.22}
 }
 @media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none!important}}
 
@@ -1617,10 +1616,8 @@ body[data-active-section="contact"] .scrolling-portrait{left:50%;right:auto;tran
 #scrolling-portrait.scrolling-portrait{
   position:fixed!important;z-index:8!important;pointer-events:none!important;user-select:none!important;
   display:block!important;width:clamp(190px,20vw,285px)!important;height:min(78vh,790px)!important;
-  max-width:none!important;object-fit:contain!important;object-position:center bottom!important;
-  left:auto!important;right:var(--portrait-right,3vw)!important;bottom:0!important;
+  max-width:none!important;object-fit:contain!important;object-position:center bottom!important;bottom:0!important;
   opacity:var(--portrait-opacity,1)!important;
-  transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(var(--portrait-scale,.94)) rotate(var(--portrait-rotate,0deg))!important;
   transform-origin:center bottom!important;
   transition:filter .4s ease!important;will-change:transform,right!important;
   filter:drop-shadow(0 18px 32px rgba(0,0,0,.16))!important;
@@ -1629,7 +1626,7 @@ body[data-active-section="contact"] .scrolling-portrait{left:50%;right:auto;tran
 .reference-hero .hero-main{grid-template-columns:1fr!important}
 #scrolling-portrait.scrolling-portrait{mix-blend-mode:normal!important}
 @media(max-width:760px){
- #scrolling-portrait.scrolling-portrait{width:clamp(125px,32vw,190px)!important;height:44vh!important;opacity:.2!important;right:0!important}
+ #scrolling-portrait.scrolling-portrait{width:clamp(125px,32vw,190px)!important;height:44vh!important;opacity:.2!important;}
  .reference-hero .hero-copy{max-width:100%!important;padding-right:0!important}
 }
 @media(prefers-reduced-motion:reduce){#scrolling-portrait.scrolling-portrait{will-change:auto!important}}
@@ -1709,13 +1706,13 @@ body.reference-inspired{background:var(--paper);color:var(--ink);overflow-x:clip
 .reference-contact{background:var(--signal)!important;color:#111!important;min-height:90vh;padding:clamp(90px,12vw,160px) 7vw}
 .reference-contact h2{font-size:clamp(75px,13vw,180px)!important}
 footer{background:#111;color:#f5f2ec;padding:25px 7vw}
-#scrolling-portrait.scrolling-portrait{position:fixed!important;z-index:12!important;pointer-events:none!important;display:block!important;width:clamp(210px,24vw,350px)!important;height:min(82vh,850px)!important;object-fit:contain!important;object-position:center bottom!important;left:auto!important;right:var(--portrait-right,2.4vw)!important;bottom:0!important;opacity:1!important;transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(var(--portrait-scale,.94)) rotate(var(--portrait-rotate,0deg))!important;transform-origin:center bottom!important;will-change:transform,right!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.13))!important}
+#scrolling-portrait.scrolling-portrait{position:fixed!important;z-index:12!important;pointer-events:none!important;display:block!important;width:clamp(210px,24vw,350px)!important;height:min(82vh,850px)!important;object-fit:contain!important;object-position:center bottom!important;bottom:0!important;opacity:1!important;transform-origin:center bottom!important;will-change:transform,right!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.13))!important}
 body[data-active-section="home"] #scrolling-portrait{opacity:1!important}
 @media(max-width:760px){
  .navbar{padding:12px 4vw}.navbar nav{gap:10px}.navbar nav a{font-size:9px}
  .hero.reference-hero{padding:120px 6vw 28px}.reference-hero .hero-copy{max-width:100%!important}
  .reference-hero .reference-title{font-size:clamp(42px,12vw,74px)!important}
- #scrolling-portrait.scrolling-portrait{width:clamp(120px,34vw,190px)!important;height:45vh!important;opacity:.22!important;right:0!important}
+ #scrolling-portrait.scrolling-portrait{width:clamp(120px,34vw,190px)!important;height:45vh!important;opacity:.22!important;}
  .about-layout{grid-template-columns:1fr;gap:35px}
  .about-stats{flex-wrap:wrap}
  .project-grid,.milestone-grid{grid-template-columns:1fr}
@@ -1740,9 +1737,8 @@ html{scroll-behavior:smooth}
 #scrolling-portrait.scrolling-portrait{
  position:fixed!important;z-index:14!important;display:block!important;pointer-events:none!important;
  width:clamp(190px,21vw,300px)!important;height:min(82vh,850px)!important;max-width:none!important;
- object-fit:contain!important;object-position:center bottom!important;left:auto!important;right:var(--char-right,3vw)!important;bottom:0!important;
+ object-fit:contain!important;object-position:center bottom!important;bottom:0!important;
  opacity:1!important;mix-blend-mode:normal!important;
- transform:translate3d(var(--char-x,0px),var(--char-y,0px),0) scale(var(--char-scale,1)) rotate(var(--char-rotate,0deg))!important;
  transform-origin:center bottom!important;will-change:transform,right!important;
  filter:drop-shadow(0 18px 30px rgba(0,0,0,.15))!important;
 }
@@ -1758,7 +1754,7 @@ html{scroll-behavior:smooth}
 .hero .hero-bottom{animation:hero-caption-in 1s .7s both}
 @keyframes hero-caption-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){
- #scrolling-portrait.scrolling-portrait{width:clamp(120px,34vw,190px)!important;height:48vh!important;opacity:.34!important;right:0!important}
+ #scrolling-portrait.scrolling-portrait{width:clamp(120px,34vw,190px)!important;height:48vh!important;opacity:.34!important;}
  .reference-hero .hero-copy{max-width:100%!important}
  .reference-hero .reference-title{font-size:clamp(38px,11vw,68px)!important}
  .motion-reveal{transform:translate3d(0,20px,0)}
@@ -1773,7 +1769,7 @@ html{scroll-behavior:smooth}
 
 /* Consolidated final interaction layer */
 #scrolling-portrait.scrolling-portrait{
-  position:fixed!important;left:auto!important;right:clamp(0px,2.6vw,42px)!important;bottom:0!important;
+  position:fixed!important;bottom:0!important;
   width:clamp(190px,21vw,300px)!important;height:min(82vh,850px)!important;max-width:none!important;
   object-fit:contain!important;object-position:center bottom!important;
   display:block!important;opacity:1!important;z-index:14!important;pointer-events:none!important;
@@ -1786,8 +1782,36 @@ html{scroll-behavior:smooth}
 .custom-cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:#ff3038;pointer-events:none;z-index:10001;opacity:.82;transform:translate(-50%,-50%);mix-blend-mode:multiply}
 .custom-cursor.cursor-active{width:42px;height:42px;opacity:.35}
 @media(max-width:760px){
- #scrolling-portrait.scrolling-portrait{width:clamp(115px,32vw,180px)!important;height:43vh!important;right:0!important;opacity:.32!important}
+ #scrolling-portrait.scrolling-portrait{width:clamp(115px,32vw,180px)!important;height:43vh!important;opacity:.32!important}
  .reference-hero .hero-copy{max-width:100%!important}
+ .custom-cursor{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #scrolling-portrait.scrolling-portrait{will-change:auto!important}
+ .custom-cursor{display:none!important}
+}
+
+/* FINAL MOTION OVERRIDES — GSAP owns transform; CSS owns layout only */
+#scrolling-portrait.scrolling-portrait{
+  position:fixed!important;left:auto!important;right:clamp(0px,2.6vw,42px)!important;bottom:0!important;
+  width:clamp(190px,21vw,300px)!important;height:min(82vh,850px)!important;max-width:none!important;
+  object-fit:contain!important;object-position:center bottom!important;display:block!important;
+  opacity:1!important;z-index:14!important;pointer-events:none!important;user-select:none!important;
+  transform-origin:50% 100%!important;will-change:transform!important;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.16))!important;
+}
+.reference-hero .hero-portrait-wrap{display:none!important}
+.reference-hero .hero-main{display:flex!important;grid-template-columns:none!important}
+.reference-hero .hero-copy{max-width:70%!important}
+.reference-hero .reference-title{font-size:clamp(58px,9.4vw,142px)!important}
+.hero-tagline{font-family:Georgia,serif;font-size:clamp(18px,2vw,25px);font-style:italic;color:#77716a;margin-top:10px}
+.custom-cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#ff3038;pointer-events:none;z-index:10001;opacity:.85;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+.custom-cursor.cursor-active{width:36px;height:36px;opacity:.32}
+@media(max-width:760px){
+ #scrolling-portrait.scrolling-portrait{width:clamp(115px,32vw,180px)!important;height:43vh!important;right:0!important;opacity:.27!important}
+ .reference-hero .hero-copy{max-width:100%!important}
+ .reference-hero .reference-title{font-size:clamp(43px,12vw,76px)!important}
+ .hero-tagline{font-size:17px}
  .custom-cursor{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
