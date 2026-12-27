@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const left=()=>-(innerWidth-actor.getBoundingClientRect().width-innerWidth*.045);
     const poses=[["about",left,.96,-.4],["projects",0,.9,.35],["achievements",left,.88,-.25],["leadership",0,.92,.25],["events",left,.88,-.25],["certifications",0,.86,.2],["orbit",left,.82,-.2],["number-strip",0,.86,0],["skills",0,.86,.2],["contact",0,.9,0]];
     gsap.set(actor,{x:0,scale:1,rotation:0,transformOrigin:"50% 100%",force3D:true});
-    poses.forEach(([id,x,scale,rotation])=>{const el=document.getElementById(id);if(!el)return;gsap.to(actor,{x,scale,rotation,ease:"none",scrollTrigger:{trigger:el,start:"top 88%",end:"top 28%",scrub:1,invalidateOnRefresh:true}});});
+    if(innerWidth>680){poses.forEach(([id,x,scale,rotation])=>{const el=document.getElementById(id);if(!el)return;gsap.to(actor,{x,scale,rotation,ease:"none",scrollTrigger:{trigger:el,start:"top 88%",end:"top 28%",scrub:1,invalidateOnRefresh:true}});});}else{gsap.set(actor,{x:0,scale:.72,opacity:.28});}
    }
    scenes.forEach(section=>{const items=section.querySelectorAll(".eyebrow,h2,.about-intro p,.about-detail,.about-stats>div,.project,.achievement-card,.leadership-copy p,.leadership-facts>div,.skill-list span,.certificate-card,.orbit-tag,.number-cards article,.social-links a");gsap.from(items,{y:38,autoAlpha:0,stagger:.055,duration:.75,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:section,start:"top 72%",once:true}});});
    gsap.utils.toArray("#projects .project").forEach((card,i)=>{card.dataset.index=String(i+1).padStart(2,"0");gsap.fromTo(card,{clipPath:"inset(0 0 100% 0)",y:25},{clipPath:"inset(0 0 0% 0)",y:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:card,start:"top 88%",once:true}});});
