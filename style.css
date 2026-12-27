@@ -1612,3 +1612,24 @@ body[data-active-section="contact"] .scrolling-portrait{left:50%;right:auto;tran
  body[data-active-section="achievements"] .scrolling-portrait,body[data-active-section="events"] .scrolling-portrait,body[data-active-section="orbit"] .scrolling-portrait{left:0;right:auto;opacity:.22}
 }
 @media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none!important}}
+
+/* Continuous reference-style foreground portrait motion */
+#scrolling-portrait.scrolling-portrait{
+  position:fixed!important;z-index:8!important;pointer-events:none!important;user-select:none!important;
+  display:block!important;width:clamp(190px,20vw,285px)!important;height:min(78vh,790px)!important;
+  max-width:none!important;object-fit:contain!important;object-position:center bottom!important;
+  left:auto!important;right:var(--portrait-right,3vw)!important;bottom:0!important;
+  opacity:var(--portrait-opacity,1)!important;
+  transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(var(--portrait-scale,.94)) rotate(var(--portrait-rotate,0deg))!important;
+  transform-origin:center bottom!important;
+  transition:filter .4s ease!important;will-change:transform,right!important;
+  filter:drop-shadow(0 18px 32px rgba(0,0,0,.16))!important;
+}
+.reference-hero .hero-copy{max-width:65%!important;padding-right:2vw!important}
+.reference-hero .hero-main{grid-template-columns:1fr!important}
+#scrolling-portrait.scrolling-portrait{mix-blend-mode:normal!important}
+@media(max-width:760px){
+ #scrolling-portrait.scrolling-portrait{width:clamp(125px,32vw,190px)!important;height:44vh!important;opacity:.2!important;right:0!important}
+ .reference-hero .hero-copy{max-width:100%!important;padding-right:0!important}
+}
+@media(prefers-reduced-motion:reduce){#scrolling-portrait.scrolling-portrait{will-change:auto!important}}
