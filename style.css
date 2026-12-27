@@ -481,3 +481,71 @@ footer {
         gap: 18px;
     }
 }
+
+
+/* CERTIFICATE GALLERY */
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 50px;
+}
+
+.certificate-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #dedbd5;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.09);
+}
+
+.certificate-card img {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: contain;
+    background: #f1f0ed;
+    display: block;
+}
+
+.certificate-card div {
+    padding: 25px;
+}
+
+.certificate-card span {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.certificate-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin: 14px 0;
+}
+
+.certificate-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.certificate-card b {
+    display: inline-block;
+    font-size: 11px;
+    margin-top: 20px;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 6px;
+}
+
+@media (max-width: 650px) {
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+}
