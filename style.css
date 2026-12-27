@@ -1539,3 +1539,12 @@ body[data-active-section="skills"] .scrolling-portrait{opacity:1;left:auto;right
 body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.82)}
 @media(max-width:760px){.scrolling-portrait{width:clamp(150px,42vw,235px);height:56vh;right:0;opacity:0}body[data-active-section] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.88);opacity:.34}body[data-active-section="contact"] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.8);opacity:.26}.reference-hero .hero-main{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none!important}}
+
+/* Final portrait layering and hero composition */
+.reference-hero .hero-copy{position:relative;z-index:2;max-width:62%;padding-bottom:4vh}
+.scrolling-portrait{transition:opacity .55s ease,transform .85s cubic-bezier(.2,.8,.2,1),left .85s cubic-bezier(.2,.8,.2,1),right .85s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+@media(max-width:760px){
+ .reference-hero .hero-copy{max-width:100%;padding-bottom:0}
+ .reference-hero .hero-main{min-height:55vh;align-content:start}
+ .scrolling-portrait{height:52vh;bottom:0}
+}
