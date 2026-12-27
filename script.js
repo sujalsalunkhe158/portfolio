@@ -58,4 +58,46 @@ document.addEventListener("DOMContentLoaded", () => {
             `© ${new Date().getFullYear()} SUJAL SALUNKHE`;
     }
 
+
+    // Certificate image lightbox
+    const certificateButtons = document.querySelectorAll("[data-certificate-image]");
+    if (certificateButtons.length) {
+        const lightbox = document.createElement("div");
+        lightbox.className = "certificate-lightbox";
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", "Certificate preview");
+        lightbox.innerHTML = '<button class="certificate-lightbox-close" type="button">CLOSE ✕</button><img alt="Expanded certificate preview">';
+        document.body.appendChild(lightbox);
+
+        const preview = lightbox.querySelector("img");
+        const closeButton = lightbox.querySelector(".certificate-lightbox-close");
+        let lastTrigger = null;
+
+        const closeLightbox = () => {
+            lightbox.classList.remove("is-open");
+            document.body.style.overflow = "";
+            if (lastTrigger) lastTrigger.focus();
+        };
+
+        certificateButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                lastTrigger = button;
+                preview.src = button.dataset.certificateImage;
+                preview.alt = button.querySelector("img").alt;
+                lightbox.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+                closeButton.focus();
+            });
+        });
+
+        closeButton.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", event => {
+            if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+        });
+    }
+
 });
