@@ -1192,3 +1192,93 @@ footer {
         height: 230px;
     }
 }
+
+
+/* MOBILE POLISH */
+@media (max-width: 768px) {
+    .navbar {
+        align-items: center;
+        column-gap: 14px;
+        row-gap: 18px;
+    }
+
+    .navbar nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        justify-items: start;
+        row-gap: 14px;
+        column-gap: 12px;
+    }
+
+    .navbar nav a {
+        white-space: normal;
+        line-height: 1.35;
+        font-size: 12px;
+    }
+
+    .nav-button {
+        white-space: nowrap;
+    }
+
+    .section,
+    .hero {
+        min-width: 0;
+    }
+
+    .section h2,
+    .project-grid .project h3,
+    .milestone-grid .achievement-card h3 {
+        overflow-wrap: break-word;
+    }
+
+    .contact > a,
+    .project-grid .project a {
+        min-height: 44px;
+    }
+
+    .certificate-lightbox {
+        padding: 16px;
+    }
+
+    .certificate-lightbox img {
+        max-width: 100%;
+        max-height: 78vh;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .navbar nav {
+        column-gap: 8px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .hero .hero-main h1 {
+        font-size: clamp(42px, 12vw, 52px);
+        letter-spacing: -.06em;
+    }
+
+    .section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .skill-list span {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+}
