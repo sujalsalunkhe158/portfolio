@@ -122,6 +122,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+
+  // Gentle pointer parallax on the portrait (disabled for touch/reduced-motion).
+  const portrait = document.querySelector(".hero-portrait-wrap");
+  if (portrait && !reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+    portrait.addEventListener("pointermove", event => {
+      const rect = portrait.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      portrait.style.transform = `translate3d(${x * 9}px,${y * 9}px,0)`;
+    });
+    portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
+  }
+
   // Current year in footer
   const footer = document.querySelector("footer p");
   if (footer) footer.textContent = `© ${new Date().getFullYear()} SUJAL SALUNKHE`;
