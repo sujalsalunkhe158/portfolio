@@ -589,3 +589,44 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* HERO PROFILE PHOTO */
+.hero-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+}
+
+.hero-main h1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-photo {
+    display: block;
+    width: clamp(220px, 27vw, 360px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 4px;
+    box-shadow: 18px 18px 0 var(--red);
+    animation: reveal 1s ease both;
+}
+
+@media (max-width: 768px) {
+    .hero-main {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 35px;
+    }
+
+    .hero-photo {
+        width: min(72%, 280px);
+        aspect-ratio: 1 / 1;
+        object-position: center 25%;
+        box-shadow: 10px 10px 0 var(--red);
+        align-self: flex-end;
+    }
+}
