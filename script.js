@@ -158,92 +158,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // Reference-video motion system: persistent animated character + scroll-scrubbed composition.
-  const character = document.getElementById("scrolling-portrait");
-  const sections = Array.from(document.querySelectorAll("main section[id]"));
-  const navLinks = document.querySelectorAll(".navbar nav a");
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const ease = t => { t=clamp(t,0,1); return t*t*(3-2*t); };
+  // GSAP + ScrollTrigger cinematic timeline. Motion is scrubbed directly by scroll position.
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    const character = document.querySelector("#scrolling-portrait");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Reveal text and cards as they enter view; each item gets its own stagger.
-  const revealTargets = document.querySelectorAll(
-    ".hero-index,.reference-title .hero-line,.hero-role,.hero-actions,.hero-bottom,"+
-    ".manifesto-top,.manifesto-band h2,.manifesto-bottom,.section .eyebrow,.section h2,"+
-    ".about-intro p,.about-detail,.about-stats > div,.project,.achievement-card,"+
-    ".leadership-copy,.leadership-facts > div,.skill-list span,.certificate-card,.social-links a"
-  );
-  revealTargets.forEach((el,i) => {
-    el.classList.add("motion-reveal");
-    el.style.setProperty("--reveal-delay", Math.min(i%6,5)*75+"ms");
-  });
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const revealIO = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){ entry.target.classList.add("motion-in"); observer.unobserve(entry.target); }
+    if (character && !reduce) {
+      gsap.set(character, { transformOrigin: "50% 100%", force3D: true });
+      const story = gsap.timeline({
+        scrollTrigger: {
+          trigger: "main",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.15,
+          invalidateOnRefresh: true
+        }
       });
-    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
-    revealTargets.forEach(el => revealIO.observe(el));
-  } else revealTargets.forEach(el => el.classList.add("motion-in"));
+      story
+        .to(character, { "--char-right":"3vw", "--char-x":"0px", "--char-y":"0px", "--char-scale":1, "--char-rotate":"0deg", duration:.12, ease:"none" })
+        .to(character, { "--char-right":"auto", "--char-x":"-38vw", "--char-y":"-1vh", "--char-scale":.94, "--char-rotate":"-1deg", duration:.12, ease:"none" })
+        .to(character, { "--char-right":"2vw", "--char-x":"0px", "--char-y":"1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
+        .to(character, { "--char-right":"auto", "--char-x":"-34vw", "--char-y":"0px", "--char-scale":.86, "--char-rotate":"-1deg", duration:.16, ease:"none" })
+        .to(character, { "--char-right":"2vw", "--char-x":"0px", "--char-y":"-1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
+        .to(character, { "--char-right":"auto", "--char-x":"-32vw", "--char-y":"0px", "--char-scale":.84, "--char-rotate":"-1deg", duration:.12, ease:"none" })
+        .to(character, { "--char-right":"2vw", "--char-x":"0px", "--char-y":"0px", "--char-scale":.82, "--char-rotate":"0deg", duration:.16, ease:"none" });
 
-  // Animate the real 8-frame WebP walk cycle; scroll scrubs its placement and scale.
-  if (character && sections.length) {
-    const keyframes = [
-      {at:0, x:0, y:0, scale:1, rotate:0, right:3.2},
-      {at:.12,x:-12,y:-9,scale:.94,rotate:-.5,right:3.2},
-      {at:.28,x:-24,y:2,scale:.90,rotate:.4,right:2.6},
-      {at:.45,x:-6,y:-10,scale:.88,rotate:-.3,right:2.4},
-      {at:.63,x:-26,y:0,scale:.86,rotate:.4,right:2.2},
-      {at:.80,x:-10,y:-8,scale:.88,rotate:-.3,right:2.4},
-      {at:1,x:-4,y:0,scale:.82,rotate:0,right:2.8}
-    ];
-    let raf=0, maxScroll=1;
-    const measure=()=>{maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);};
-    const render=()=>{
-      raf=0;
-      const p=clamp(scrollY/maxScroll,0,1);
-      let a=keyframes[0], b=keyframes[keyframes.length-1];
-      for(let i=0;i<keyframes.length-1;i++){if(p>=keyframes[i].at&&p<=keyframes[i+1].at){a=keyframes[i];b=keyframes[i+1];break;}}
-      const t=ease((p-a.at)/(b.at-a.at||1));
-      const mix=(k)=>a[k]+(b[k]-a[k])*t;
-      character.style.setProperty("--char-x",mix("x")+"px");
-      character.style.setProperty("--char-y",mix("y")+"px");
-      character.style.setProperty("--char-scale",mix("scale"));
-      character.style.setProperty("--char-rotate",mix("rotate")+"deg");
-      character.style.setProperty("--char-right",mix("right")+"vw");
-      const focusY=innerHeight*.43;
-      let active="home", best=Infinity;
-      sections.forEach(section=>{
-        const r=section.getBoundingClientRect();
-        const distance=Math.abs((r.top+r.height*.35)-focusY);
-        if(distance<best){best=distance;active=section.id;}
+      // Depth/parallax layers move at different rates while scrolling.
+      gsap.utils.toArray(".manifesto-band,.orbit-section,.reference-contact").forEach((panel) => {
+        const heading=panel.querySelector("h2");
+        if(heading) gsap.fromTo(heading,{y:70,opacity:.45},{y:0,opacity:1,ease:"none",scrollTrigger:{trigger:panel,start:"top 85%",end:"center center",scrub:.7}});
       });
-      document.body.dataset.activeSection=active;
-      navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+active));
-    };
-    const queue=()=>{if(!raf)raf=requestAnimationFrame(render);};
-    measure();render();
-    addEventListener("scroll",queue,{passive:true});
-    addEventListener("resize",()=>{measure();queue();},{passive:true});
-    addEventListener("load",()=>{measure();queue();},{once:true});
-    if(document.fonts?.ready)document.fonts.ready.then(()=>{measure();queue();});
-  }
+    }
 
-  // One-shot 100% opening sequence, matching the reference without replaying on scroll.
-  if (!reduceMotion && !sessionStorage.getItem("sujal-intro-seen")) {
-    const loader=document.createElement("div");
-    loader.className="cinematic-loader";
-    loader.setAttribute("aria-label","Portfolio loading");
-    loader.innerHTML='<div class="loader-topline">SUJAL SALUNKHE / PORTFOLIO <span>2026</span></div><div class="loader-number">0</div><div class="loader-bottomline">AIML STUDENT · DEVELOPER · BUILDER</div>';
-    document.body.appendChild(loader);
-    const number=loader.querySelector(".loader-number");
-    const began=performance.now(), duration=1050;
-    const count=now=>{
-      const t=clamp((now-began)/duration,0,1);
-      number.textContent=String(Math.round(100*ease(t)));
-      if(t<1)requestAnimationFrame(count);
-      else setTimeout(()=>{loader.classList.add("loader-out");sessionStorage.setItem("sujal-intro-seen","1");setTimeout(()=>loader.remove(),850);},120);
-    };
-    requestAnimationFrame(count);
+    // Staggered, per-element entrances; no all-at-once page-load animation.
+    gsap.utils.toArray(".section .eyebrow,.section h2,.about-intro p,.about-detail,.about-stats > div,.project,.achievement-card,.leadership-facts > div,.skill-list span,.certificate-card,.social-links a").forEach((el) => {
+      gsap.fromTo(el,{y:38,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+    });
+    gsap.utils.toArray(".project,.achievement-card,.certificate-card").forEach((el)=>{
+      el.addEventListener("mouseenter",()=>gsap.to(el,{y:-8,duration:.3,ease:"power2.out"}));
+      el.addEventListener("mouseleave",()=>gsap.to(el,{y:0,duration:.35,ease:"power2.out"}));
+    });
+    ScrollTrigger.refresh();
   }
 
   // Current year in footer
