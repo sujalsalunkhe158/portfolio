@@ -1522,3 +1522,20 @@ body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right
  body[data-active-section="contact"] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.8);opacity:.24}
 }
 @media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none}}
+
+/* Transparent portrait scroll choreography */
+.reference-hero .hero-portrait-wrap{display:none!important}
+.reference-hero .hero-main{grid-template-columns:1fr!important;max-width:100%}
+.scrolling-portrait{width:clamp(230px,26vw,390px);height:min(88vh,940px);object-fit:contain;object-position:center bottom;opacity:0;right:4vw;bottom:0;z-index:8;mix-blend-mode:normal;will-change:transform,opacity,left,right}
+body[data-active-section="home"] .scrolling-portrait{opacity:1;right:5vw;left:auto;transform:translate3d(0,0,0) scale(1)}
+body[data-active-section="about"] .scrolling-portrait{opacity:1;left:2vw;right:auto;transform:translate3d(0,0,0) scale(.94)}
+body[data-active-section="projects"] .scrolling-portrait{opacity:1;left:auto;right:2vw;transform:translate3d(0,0,0) scale(1.02)}
+body[data-active-section="achievements"] .scrolling-portrait{opacity:1;left:4vw;right:auto;transform:translate3d(0,0,0) scale(.9)}
+body[data-active-section="leadership"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(.98)}
+body[data-active-section="events"] .scrolling-portrait{opacity:1;left:2vw;right:auto;transform:translate3d(0,0,0) scale(.92)}
+body[data-active-section="certifications"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(.96)}
+body[data-active-section="orbit"] .scrolling-portrait{opacity:1;left:2vw;right:auto;transform:translate3d(0,0,0) scale(.9)}
+body[data-active-section="skills"] .scrolling-portrait{opacity:1;left:auto;right:3vw;transform:translate3d(0,0,0) scale(.94)}
+body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.82)}
+@media(max-width:760px){.scrolling-portrait{width:clamp(150px,42vw,235px);height:56vh;right:0;opacity:0}body[data-active-section] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.88);opacity:.34}body[data-active-section="contact"] .scrolling-portrait{left:auto;right:0;transform:translate3d(0,0,0) scale(.8);opacity:.26}.reference-hero .hero-main{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none!important}}
