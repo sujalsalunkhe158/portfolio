@@ -1964,3 +1964,7 @@ body.reference-inspired{background:var(--paper);color:var(--ink);font-family:"DM
  #projects .project{padding-right:0}
  #projects .project:before{width:48px;height:48px;right:0;top:22px;opacity:.35}
 }
+
+#events:before{content:"02";position:absolute;left:7vw;top:18%;font:800 clamp(150px,28vw,390px)/.8 "Space Grotesk";letter-spacing:-.12em;color:var(--signal);opacity:.12;pointer-events:none}
+#events>*{position:relative;z-index:1}
+#number-strip{border-top:1px solid #1112}
