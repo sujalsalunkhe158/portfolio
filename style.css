@@ -384,3 +384,100 @@ footer {
         transform: none;
     }
 }
+
+/* PORTFOLIO UPGRADE */
+
+.achievements,
+.certifications {
+    background: #eae7e1;
+}
+
+.achievement-card {
+    padding: 35px 0;
+    border-top: 1px solid #c9c5be;
+    transition: padding .3s ease;
+}
+
+.achievement-card:hover {
+    padding-left: 15px;
+}
+
+.achievement-card > span {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.achievement-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: -2px;
+    margin: 14px 0;
+}
+
+.achievement-card p,
+.contact > p:not(.eyebrow) {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+.achievement-card .tech,
+.project .tech {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+.project > a {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--red);
+    padding-bottom: 6px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.social-links a {
+    font-size: 12px;
+    font-weight: 800;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 8px;
+    transition: color .3s;
+}
+
+.social-links a:hover {
+    color: var(--red);
+}
+
+.leadership {
+    background: var(--bg);
+}
+
+.events {
+    background: #f0ede7;
+}
+
+@media (max-width: 768px) {
+    .achievement-card {
+        padding: 28px 0;
+    }
+
+    .achievement-card h3 {
+        letter-spacing: -1px;
+    }
+
+    .social-links {
+        gap: 18px;
+    }
+}
