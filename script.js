@@ -115,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // Single GSAP motion system for the full portfolio.
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 
