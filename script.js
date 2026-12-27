@@ -158,80 +158,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // Continuous scroll-linked portrait choreography.
+  // Reference-style portrait: stays on the right, with continuous scroll-linked movement.
   const movingPortrait = document.getElementById("scrolling-portrait");
   const pageSections = Array.from(document.querySelectorAll("main section[id]"));
   const pageNavLinks = document.querySelectorAll(".navbar nav a");
   if (movingPortrait && pageSections.length) {
-    const poses = {
-      home:          { right: 3.5, x: 0,   y: 0,   scale: .96, rotate: 0 },
-      about:         { right: 2.5, x: -8,  y: -8,  scale: .92, rotate: -.4 },
-      projects:      { right: 1.5, x: 0,   y: 8,   scale: .86, rotate: .3 },
-      achievements:  { right: 3.5, x: 12,  y: -4,  scale: .88, rotate: -.3 },
-      leadership:    { right: 2.0, x: -5,  y: 4,   scale: .9,  rotate: .2 },
-      events:        { right: 3.0, x: 8,   y: -6,  scale: .86, rotate: -.2 },
-      certifications:{ right: 1.8, x: -6,  y: 5,   scale: .88, rotate: .25 },
-      orbit:         { right: 3.0, x: 10,  y: -8,  scale: .86, rotate: -.25 },
-      skills:        { right: 2.0, x: -5,  y: 2,   scale: .9,  rotate: .2 },
-      contact:       { right: 4.0, x: 0,   y: 0,   scale: .82, rotate: 0 }
+    const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+    const smooth = v => { const t=clamp(v,0,1); return t*t*(3-2*t); };
+    const stops = {
+      home:[0, 0, .98, 0],
+      about:[.12,-10,.92,-.3],
+      projects:[.24,8,.88,.25],
+      achievements:[.36,-5,.88,-.2],
+      leadership:[.49,8,.9,.2],
+      events:[.60,-8,.86,-.2],
+      certifications:[.70,6,.88,.2],
+      orbit:[.81,-8,.86,-.2],
+      skills:[.91,5,.9,.15],
+      contact:[1,0,.84,0]
     };
-    const defaultPose = poses.home;
-    let sectionStops = [];
-    let lastActive = "";
-    let ticking = false;
-    const clamp01 = value => Math.max(0, Math.min(1, value));
-    const smooth = value => { const t=clamp01(value); return t*t*(3-2*t); };
-    const mix = (a,b,t) => a+(b-a)*t;
-    const refreshStops = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      sectionStops = pageSections.map(section => ({
-        id: section.id,
-        at: clamp01((section.getBoundingClientRect().top + window.scrollY) / maxScroll),
-        pose: poses[section.id] || defaultPose
-      }));
-      if (!sectionStops.length || sectionStops[0].id !== "home") {
-        sectionStops.unshift({id:"home",at:0,pose:defaultPose});
-      }
+    let ticking=false, maxScroll=1;
+    const updateMax=()=>{maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);};
+    const paint=()=>{
+      ticking=false;
+      const progress=clamp(window.scrollY/maxScroll,0,1);
+      const points=pageSections.map(section=>{
+        const top=section.getBoundingClientRect().top+window.scrollY;
+        const fallback=[progress,0,.9,0];
+        const pose=stops[section.id]||fallback;
+        return {id:section.id,at:clamp(top/maxScroll,0,1),x:pose[1],scale:pose[2],rotate:pose[3]};
+      }).sort((a,b)=>a.at-b.at);
+      if(!points.length)return;
+      let a=points[0],b=points[points.length-1];
+      for(let i=0;i<points.length-1;i++){if(progress>=points[i].at&&progress<=points[i+1].at){a=points[i];b=points[i+1];break;}}
+      const t=smooth((progress-a.at)/Math.max(.0001,b.at-a.at));
+      const x=a.x+(b.x-a.x)*t, scale=a.scale+(b.scale-a.scale)*t, rotate=a.rotate+(b.rotate-a.rotate)*t;
+      const y=Math.sin(progress*Math.PI*pageSections.length)*7;
+      movingPortrait.style.setProperty("--portrait-x",x+"px");
+      movingPortrait.style.setProperty("--portrait-y",y+"px");
+      movingPortrait.style.setProperty("--portrait-scale",scale);
+      movingPortrait.style.setProperty("--portrait-rotate",rotate+"deg");
+      movingPortrait.style.setProperty("--portrait-right","2.4vw");
+      const marker=window.scrollY+window.innerHeight*.42;
+      let active="home";
+      for(const section of pageSections){if(section.offsetTop<=marker)active=section.id;}
+      document.body.dataset.activeSection=active;
+      pageNavLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+active));
     };
-    const paintPortrait = () => {
-      ticking = false;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = clamp01(window.scrollY / maxScroll);
-      let left = sectionStops[0] || {at:0,pose:defaultPose,id:"home"};
-      let right = sectionStops[sectionStops.length-1] || left;
-      for(let i=0;i<sectionStops.length-1;i++){
-        if(progress >= sectionStops[i].at && progress <= sectionStops[i+1].at){
-          left=sectionStops[i]; right=sectionStops[i+1]; break;
-        }
-      }
-      const span = Math.max(.0001,right.at-left.at);
-      const t = smooth((progress-left.at)/span);
-      const pose = {};
-      ["right","x","y","scale","rotate"].forEach(key=>pose[key]=mix(left.pose[key],right.pose[key],t));
-      movingPortrait.style.setProperty("--portrait-right",pose.right+"vw");
-      movingPortrait.style.setProperty("--portrait-x",pose.x+"px");
-      movingPortrait.style.setProperty("--portrait-y",pose.y+"px");
-      movingPortrait.style.setProperty("--portrait-scale",pose.scale);
-      movingPortrait.style.setProperty("--portrait-rotate",pose.rotate+"deg");
-      // Active section and navigation follow the same scroll position.
-      const marker = window.scrollY + window.innerHeight*.38;
-      let active = pageSections[0]?.id || "home";
-      for(const section of pageSections){
-        if(section.offsetTop <= marker) active=section.id;
-      }
-      if(active !== lastActive){
-        lastActive=active;
-        document.body.dataset.activeSection=active;
-        pageNavLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+active));
-      }
-    };
-    const requestPaint = () => { if(!ticking){ticking=true;requestAnimationFrame(paintPortrait);} };
-    refreshStops();
-    paintPortrait();
+    const requestPaint=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint);}};
+    updateMax();paint();
     window.addEventListener("scroll",requestPaint,{passive:true});
-    window.addEventListener("resize",()=>{refreshStops();requestPaint();},{passive:true});
-    window.addEventListener("load",()=>{refreshStops();requestPaint();},{once:true});
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{refreshStops();requestPaint();});
+    window.addEventListener("resize",()=>{updateMax();requestPaint();},{passive:true});
+    window.addEventListener("load",()=>{updateMax();requestPaint();},{once:true});
+    if(document.fonts?.ready)document.fonts.ready.then(()=>{updateMax();requestPaint();});
   }
 
   // Current year in footer
