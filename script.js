@@ -16,10 +16,72 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(!reduce){
    gsap.timeline({defaults:{ease:"power4.out"}}).from(".hero-kicker",{y:18,autoAlpha:0,duration:.5}).from(".hero-index",{y:25,autoAlpha:0,duration:.55},"-=.2").from(".reference-title .hero-line",{yPercent:115,autoAlpha:0,stagger:.14,duration:.85},"-=.25").from(".hero-role,.hero-tagline",{y:24,autoAlpha:0,stagger:.12,duration:.6},"-=.35").from(".hero-actions a",{y:16,autoAlpha:0,stagger:.1,duration:.45},"-=.25").from(".hero-bottom>*",{y:12,autoAlpha:0,stagger:.08,duration:.4},"-=.2");
    if(actor){
-    const left=()=>-(innerWidth-actor.getBoundingClientRect().width-innerWidth*.045);
-    const poses=[["about",left,.96,-.4],["projects",0,.9,.35],["achievements",left,.88,-.25],["leadership",0,.92,.25],["events",left,.88,-.25],["certifications",0,.86,.2],["orbit",left,.82,-.2],["number-strip",0,.86,0],["skills",0,.86,.2],["contact",0,.9,0]];
-    gsap.set(actor,{x:0,scale:1,rotation:0,transformOrigin:"50% 100%",force3D:true});
-    if(innerWidth>680){poses.forEach(([id,x,scale,rotation])=>{const el=document.getElementById(id);if(!el)return;gsap.to(actor,{x,scale,rotation,ease:"none",scrollTrigger:{trigger:el,start:"top 88%",end:"top 28%",scrub:1,invalidateOnRefresh:true}});});}else{gsap.set(actor,{x:0,scale:.72,opacity:.28});}
+    /*
+      One continuous scroll-driven choreography controls the cutout.
+      The reference moves the person between the left, right and centre
+      of the composition; a single interpolated track avoids competing
+      ScrollTrigger tweens fighting over the same transform.
+    */
+    const poses=[
+     {id:"home",align:"right",scale:1.02,rotation:0,y:0},
+     {id:"about",align:"left",scale:1.08,rotation:-.7,y:0},
+     {id:"projects",align:"right",scale:.98,rotation:.6,y:0},
+     {id:"achievements",align:"left",scale:1.02,rotation:-.5,y:0},
+     {id:"leadership",align:"left",scale:1.04,rotation:-.35,y:0},
+     {id:"events",align:"right",scale:.96,rotation:.45,y:0},
+     {id:"certifications",align:"right",scale:.94,rotation:.25,y:0},
+     {id:"orbit",align:"center",scale:1.04,rotation:0,y:0},
+     {id:"number-strip",align:"right",scale:.96,rotation:.25,y:0},
+     {id:"skills",align:"left",scale:.98,rotation:-.35,y:0},
+     {id:"contact",align:"center",scale:1.08,rotation:0,y:0}
+    ];
+    const actorWidth=()=>actor.getBoundingClientRect().width;
+    const xFor=align=>{
+     const rect=actor.getBoundingClientRect(),w=rect.width;
+     const target=align==="left"?innerWidth*.045:
+      align==="center"?(innerWidth-w)/2:innerWidth-w-innerWidth*.045;
+     return target-rect.left;
+    };
+    let stops=[];
+    const measure=()=>{
+     stops=poses.map(p=>{
+      const el=document.getElementById(p.id);
+      return {...p,at:el?el.getBoundingClientRect().top+scrollY+el.offsetHeight*.3:0};
+     }).filter(p=>document.getElementById(p.id));
+     stops.sort((a,b)=>a.at-b.at);
+     render();
+    };
+    const render=()=>{
+     if(!stops.length)return;
+     const y=scrollY;
+     let a=stops[0],b=stops[stops.length-1],t=0;
+     if(y<=a.at){b=a;}
+     else if(y>=b.at){a=b;}
+     else{
+      for(let i=0;i<stops.length-1;i++){
+       if(y>=stops[i].at&&y<=stops[i+1].at){a=stops[i];b=stops[i+1];break;}
+      }
+      t=b.at===a.at?0:(y-a.at)/(b.at-a.at);
+     }
+     const mix=(v1,v2)=>gsap.utils.interpolate(v1,v2,t);
+     const align=t<.5?a.align:b.align;
+     const x1=xFor(a.align),x2=xFor(b.align);
+     gsap.set(actor,{
+      x:mix(x1,x2),y:mix(a.y,b.y),
+      scale:mix(a.scale,b.scale),
+      rotation:mix(a.rotation,b.rotation),
+      opacity:innerWidth>680?1:.22,
+      transformOrigin:"50% 100%",force3D:true
+     });
+    };
+    gsap.set(actor,{x:0,y:0,scale:1,rotation:0,transformOrigin:"50% 100%",force3D:true});
+    if(innerWidth>680){
+     measure();
+     ScrollTrigger.create({trigger:document.body,start:"top top",end:"bottom bottom",onUpdate:render,onRefresh:measure});
+     addEventListener("resize",measure,{passive:true});
+    }else{
+     gsap.set(actor,{x:0,scale:.72,opacity:.2});
+    }
    }
    scenes.forEach(section=>{const items=section.querySelectorAll(".eyebrow,h2,.about-intro p,.about-detail,.about-stats>div,.project,.achievement-card,.leadership-copy p,.leadership-facts>div,.skill-list span,.certificate-card,.orbit-tag,.number-cards article,.social-links a");gsap.from(items,{y:38,autoAlpha:0,stagger:.055,duration:.75,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:section,start:"top 72%",once:true}});});
    gsap.utils.toArray("#projects .project").forEach((card,i)=>{card.dataset.index=String(i+1).padStart(2,"0");gsap.fromTo(card,{clipPath:"inset(0 0 100% 0)",y:25},{clipPath:"inset(0 0 0% 0)",y:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:card,start:"top 88%",once:true}});});
