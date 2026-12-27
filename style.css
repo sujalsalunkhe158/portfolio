@@ -1435,3 +1435,61 @@ body { background:var(--deep); }
  .hero-line,.hero-portrait-wrap,.live-dot,.portrait-orbit { animation:none !important; }
  .hero-actions a,.hero-portrait-wrap .hero-photo,.hero-portrait-wrap::before { transition:none !important; }
 }
+
+/* REFERENCE VIDEO — EDITORIAL PORTFOLIO STRUCTURE */
+.intro-loader{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#ed1c24;color:#090909;transition:opacity .8s ease,visibility .8s ease}
+.intro-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-loader-label,.intro-loader-foot{font-size:9px;font-weight:900;letter-spacing:3px}
+.intro-loader-number{font-size:clamp(130px,30vw,390px);line-height:.75;letter-spacing:-.1em;font-weight:950}
+.intro-loader-line{width:min(220px,45vw);height:2px;background:rgba(0,0,0,.25);overflow:hidden;position:relative}
+.intro-loader-line:after{content:"";position:absolute;inset:0;background:#090909;transform:scaleX(0);transform-origin:left;animation:loaderLine 1.7s ease forwards}
+@keyframes loaderLine{to{transform:scaleX(1)}}
+.reference-hero{padding-top:clamp(130px,16vh,190px);background:#f1eee8;color:#090909;min-height:100svh}
+.reference-hero .hero-kicker{color:#ed1c24}
+.reference-hero .hero-main{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}
+.reference-hero .hero-copy h1{color:#080808;font-size:clamp(68px,10vw,148px)}
+.reference-hero .hero-name-accent{color:#ed1c24}
+.reference-hero .hero-role{color:#333}
+.reference-hero .hero-role em{color:#ed1c24}
+.reference-hero .hero-index,.reference-hero .hero-bottom p,.reference-hero .hero-scroll{color:#57534e}
+.reference-hero .hero-secondary{color:#111;border-color:#777}
+.reference-hero .hero-bottom{border-color:rgba(0,0,0,.25)}
+.reference-hero .hero-primary{background:#ed1c24}
+.reference-hero .hero-portrait-wrap{width:min(100%,470px)}
+.reference-hero .hero-portrait-wrap::before{background:#ed1c24}
+.reference-hero .hero-photo{filter:none;aspect-ratio:4/5;object-position:center 20%}
+.reference-hero .portrait-caption{color:#111}
+.reference-hero .portrait-index{color:#555}
+.orbit-section{min-height:100svh;padding:clamp(80px,10vw,140px) 7%;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:5vw;background:#f1eee8;color:#090909;overflow:hidden}
+.orbit-heading>span,.number-strip-head{font-size:10px;font-weight:900;letter-spacing:2px;color:#ed1c24}
+.orbit-heading h2{font-size:clamp(65px,10vw,145px);line-height:.78;letter-spacing:-.09em;margin:28px 0}
+.orbit-heading h2 em{font-family:Georgia,serif;color:#ed1c24;font-weight:400}
+.orbit-heading p{max-width:260px;color:#625e59;line-height:1.7}
+.orbit-stage{position:relative;aspect-ratio:1;max-width:650px;width:100%;margin:auto;display:grid;place-items:center}
+.orbit-ring{position:absolute;border:1px solid rgba(237,28,36,.38);border-radius:50%;aspect-ratio:1}
+.ring-a{width:72%;animation:orbitSpin 32s linear infinite}
+.ring-b{width:96%;border-style:dashed;animation:orbitSpin 48s linear infinite reverse}
+.orbit-core{width:32%;aspect-ratio:1;border-radius:50%;background:#ed1c24;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(237,28,36,.08),0 25px 70px rgba(0,0,0,.18);z-index:2}
+.orbit-core span{font-size:clamp(18px,3vw,38px);font-weight:900;letter-spacing:-2px}
+.orbit-core small{font-size:7px;letter-spacing:1px;margin-top:8px}
+.orbit-tag{position:absolute;z-index:3;padding:11px 15px;background:#090909;color:#fff;font-size:9px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 25px rgba(0,0,0,.14);animation:tagFloat 4s ease-in-out infinite}
+.tag-ai{top:12%;left:22%}.tag-web{top:28%;right:2%;animation-delay:-1s}.tag-cloud{bottom:20%;right:5%;animation-delay:-2s}.tag-build{bottom:8%;left:25%;animation-delay:-.5s}.tag-team{top:53%;left:0;animation-delay:-1.5s}.tag-code{top:5%;right:28%;animation-delay:-2.5s}
+@keyframes tagFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.number-strip{padding:70px 7% 85px;background:#0b0b0b;color:#f2eee8}
+.number-strip-head{display:flex;justify-content:space-between;margin-bottom:38px}
+.number-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.number-cards article{min-height:180px;padding:25px 22px;display:flex;flex-direction:column;justify-content:space-between;background:#171717;border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.number-cards article:nth-child(odd){background:#ed1c24}
+.number-cards strong{font-size:clamp(48px,7vw,88px);font-weight:900;line-height:1;letter-spacing:-.08em}
+.number-cards span{font-size:9px;font-weight:900;letter-spacing:1.4px;color:rgba(255,255,255,.72)}
+.number-strip-bar{height:5px;background:#292929;margin-top:25px;overflow:hidden}
+.number-strip-bar span{display:block;height:100%;width:72%;background:#ed1c24;transform:scaleX(0);transform-origin:left;transition:transform 1.6s ease}
+.number-strip-bar.is-visible span{transform:scaleX(1)}
+.reference-contact{background:#ed1c24!important;color:#080808!important;min-height:100svh}
+.reference-contact .eyebrow,.reference-contact h2,.reference-contact h2 span,.reference-contact>p:not(.eyebrow),.reference-contact .social-links a{color:#080808}
+.reference-contact h2{font-size:clamp(80px,15vw,210px);line-height:.76;letter-spacing:-.1em}
+.reference-contact h2 span{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.reference-contact .social-links a{border-color:rgba(0,0,0,.5)}
+@media(max-width:800px){.orbit-section{grid-template-columns:1fr;gap:35px}.orbit-stage{max-width:520px}.number-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.reference-hero .hero-main{grid-template-columns:1fr}.reference-hero .hero-portrait-wrap{width:min(78%,360px);margin-right:5%}}
+@media(max-width:480px){.orbit-tag{font-size:7px;padding:8px 9px}.orbit-core{width:38%}.number-cards article{min-height:145px;padding:18px 14px}.number-strip-head{font-size:8px}.intro-loader-number{font-size:45vw}}
+@media(prefers-reduced-motion:reduce){.intro-loader-line:after,.ring-a,.ring-b,.orbit-tag{animation:none!important}.number-strip-bar span{transition:none}}
