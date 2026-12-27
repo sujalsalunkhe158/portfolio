@@ -176,13 +176,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
       story
-        .to(character, { "--char-right":"3vw", "--char-x":"0px", "--char-y":"0px", "--char-scale":1, "--char-rotate":"0deg", duration:.12, ease:"none" })
-        .to(character, { "--char-right":"auto", "--char-x":"-38vw", "--char-y":"-1vh", "--char-scale":.94, "--char-rotate":"-1deg", duration:.12, ease:"none" })
-        .to(character, { "--char-right":"2vw", "--char-x":"0px", "--char-y":"1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
-        .to(character, { "--char-right":"auto", "--char-x":"-34vw", "--char-y":"0px", "--char-scale":.86, "--char-rotate":"-1deg", duration:.16, ease:"none" })
-        .to(character, { "--char-right":"2vw", "--char-x":"0px", "--char-y":"-1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
-        .to(character, { "--char-right":"auto", "--char-x":"-32vw", "--char-y":"0px", "--char-scale":.84, "--char-rotate":"-1deg", duration:.12, ease:"none" })
-        .to(character, { "--char-right":"2vw", "--char-x":"0px", "--char-y":"0px", "--char-scale":.82, "--char-rotate":"0deg", duration:.16, ease:"none" });
+        .to(character, { "--char-x":"0px", "--char-y":"0px", "--char-scale":1, "--char-rotate":"0deg", duration:.12, ease:"none" })
+        .to(character, { "--char-x":"-38vw", "--char-y":"-1vh", "--char-scale":.94, "--char-rotate":"-1deg", duration:.12, ease:"none" })
+        .to(character, { "--char-x":"0px", "--char-y":"1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
+        .to(character, { "--char-x":"-34vw", "--char-y":"0px", "--char-scale":.86, "--char-rotate":"-1deg", duration:.16, ease:"none" })
+        .to(character, { "--char-x":"0px", "--char-y":"-1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
+        .to(character, { "--char-x":"-32vw", "--char-y":"0px", "--char-scale":.84, "--char-rotate":"-1deg", duration:.12, ease:"none" })
+        .to(character, { "--char-x":"0px", "--char-y":"0px", "--char-scale":.82, "--char-rotate":"0deg", duration:.16, ease:"none" });
 
       // Depth/parallax layers move at different rates while scrolling.
       gsap.utils.toArray(".manifesto-band,.orbit-section,.reference-contact").forEach((panel) => {
