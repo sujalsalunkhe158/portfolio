@@ -158,59 +158,92 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // Reference-style portrait: stays on the right, with continuous scroll-linked movement.
-  const movingPortrait = document.getElementById("scrolling-portrait");
-  const pageSections = Array.from(document.querySelectorAll("main section[id]"));
-  const pageNavLinks = document.querySelectorAll(".navbar nav a");
-  if (movingPortrait && pageSections.length) {
-    const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
-    const smooth = v => { const t=clamp(v,0,1); return t*t*(3-2*t); };
-    const stops = {
-      home:[0, 0, .98, 0],
-      about:[.12,-10,.92,-.3],
-      projects:[.24,8,.88,.25],
-      achievements:[.36,-5,.88,-.2],
-      leadership:[.49,8,.9,.2],
-      events:[.60,-8,.86,-.2],
-      certifications:[.70,6,.88,.2],
-      orbit:[.81,-8,.86,-.2],
-      skills:[.91,5,.9,.15],
-      contact:[1,0,.84,0]
-    };
-    let ticking=false, maxScroll=1;
-    const updateMax=()=>{maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);};
-    const paint=()=>{
-      ticking=false;
-      const progress=clamp(window.scrollY/maxScroll,0,1);
-      const points=pageSections.map(section=>{
-        const top=section.getBoundingClientRect().top+window.scrollY;
-        const fallback=[progress,0,.9,0];
-        const pose=stops[section.id]||fallback;
-        return {id:section.id,at:clamp(top/maxScroll,0,1),x:pose[1],scale:pose[2],rotate:pose[3]};
-      }).sort((a,b)=>a.at-b.at);
-      if(!points.length)return;
-      let a=points[0],b=points[points.length-1];
-      for(let i=0;i<points.length-1;i++){if(progress>=points[i].at&&progress<=points[i+1].at){a=points[i];b=points[i+1];break;}}
-      const t=smooth((progress-a.at)/Math.max(.0001,b.at-a.at));
-      const x=a.x+(b.x-a.x)*t, scale=a.scale+(b.scale-a.scale)*t, rotate=a.rotate+(b.rotate-a.rotate)*t;
-      const y=Math.sin(progress*Math.PI*pageSections.length)*7;
-      movingPortrait.style.setProperty("--portrait-x",x+"px");
-      movingPortrait.style.setProperty("--portrait-y",y+"px");
-      movingPortrait.style.setProperty("--portrait-scale",scale);
-      movingPortrait.style.setProperty("--portrait-rotate",rotate+"deg");
-      movingPortrait.style.setProperty("--portrait-right","2.4vw");
-      const marker=window.scrollY+window.innerHeight*.42;
-      let active="home";
-      for(const section of pageSections){if(section.offsetTop<=marker)active=section.id;}
+  // Reference-video motion system: persistent animated character + scroll-scrubbed composition.
+  const character = document.getElementById("scrolling-portrait");
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const navLinks = document.querySelectorAll(".navbar nav a");
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const ease = t => { t=clamp(t,0,1); return t*t*(3-2*t); };
+
+  // Reveal text and cards as they enter view; each item gets its own stagger.
+  const revealTargets = document.querySelectorAll(
+    ".hero-index,.reference-title .hero-line,.hero-role,.hero-actions,.hero-bottom,"+
+    ".manifesto-top,.manifesto-band h2,.manifesto-bottom,.section .eyebrow,.section h2,"+
+    ".about-intro p,.about-detail,.about-stats > div,.project,.achievement-card,"+
+    ".leadership-copy,.leadership-facts > div,.skill-list span,.certificate-card,.social-links a"
+  );
+  revealTargets.forEach((el,i) => {
+    el.classList.add("motion-reveal");
+    el.style.setProperty("--reveal-delay", Math.min(i%6,5)*75+"ms");
+  });
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealIO = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add("motion-in"); observer.unobserve(entry.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    revealTargets.forEach(el => revealIO.observe(el));
+  } else revealTargets.forEach(el => el.classList.add("motion-in"));
+
+  // Animate the real 8-frame WebP walk cycle; scroll scrubs its placement and scale.
+  if (character && sections.length) {
+    const keyframes = [
+      {at:0, x:0, y:0, scale:1, rotate:0, right:3.2},
+      {at:.12,x:-12,y:-9,scale:.94,rotate:-.5,right:3.2},
+      {at:.28,x:-24,y:2,scale:.90,rotate:.4,right:2.6},
+      {at:.45,x:-6,y:-10,scale:.88,rotate:-.3,right:2.4},
+      {at:.63,x:-26,y:0,scale:.86,rotate:.4,right:2.2},
+      {at:.80,x:-10,y:-8,scale:.88,rotate:-.3,right:2.4},
+      {at:1,x:-4,y:0,scale:.82,rotate:0,right:2.8}
+    ];
+    let raf=0, maxScroll=1;
+    const measure=()=>{maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);};
+    const render=()=>{
+      raf=0;
+      const p=clamp(scrollY/maxScroll,0,1);
+      let a=keyframes[0], b=keyframes[keyframes.length-1];
+      for(let i=0;i<keyframes.length-1;i++){if(p>=keyframes[i].at&&p<=keyframes[i+1].at){a=keyframes[i];b=keyframes[i+1];break;}}
+      const t=ease((p-a.at)/(b.at-a.at||1));
+      const mix=(k)=>a[k]+(b[k]-a[k])*t;
+      character.style.setProperty("--char-x",mix("x")+"px");
+      character.style.setProperty("--char-y",mix("y")+"px");
+      character.style.setProperty("--char-scale",mix("scale"));
+      character.style.setProperty("--char-rotate",mix("rotate")+"deg");
+      character.style.setProperty("--char-right",mix("right")+"vw");
+      const focusY=innerHeight*.43;
+      let active="home", best=Infinity;
+      sections.forEach(section=>{
+        const r=section.getBoundingClientRect();
+        const distance=Math.abs((r.top+r.height*.35)-focusY);
+        if(distance<best){best=distance;active=section.id;}
+      });
       document.body.dataset.activeSection=active;
-      pageNavLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+active));
+      navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+active));
     };
-    const requestPaint=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint);}};
-    updateMax();paint();
-    window.addEventListener("scroll",requestPaint,{passive:true});
-    window.addEventListener("resize",()=>{updateMax();requestPaint();},{passive:true});
-    window.addEventListener("load",()=>{updateMax();requestPaint();},{once:true});
-    if(document.fonts?.ready)document.fonts.ready.then(()=>{updateMax();requestPaint();});
+    const queue=()=>{if(!raf)raf=requestAnimationFrame(render);};
+    measure();render();
+    addEventListener("scroll",queue,{passive:true});
+    addEventListener("resize",()=>{measure();queue();},{passive:true});
+    addEventListener("load",()=>{measure();queue();},{once:true});
+    if(document.fonts?.ready)document.fonts.ready.then(()=>{measure();queue();});
+  }
+
+  // One-shot 100% opening sequence, matching the reference without replaying on scroll.
+  if (!reduceMotion && !sessionStorage.getItem("sujal-intro-seen")) {
+    const loader=document.createElement("div");
+    loader.className="cinematic-loader";
+    loader.setAttribute("aria-label","Portfolio loading");
+    loader.innerHTML='<div class="loader-topline">SUJAL SALUNKHE / PORTFOLIO <span>2026</span></div><div class="loader-number">0</div><div class="loader-bottomline">AIML STUDENT · DEVELOPER · BUILDER</div>';
+    document.body.appendChild(loader);
+    const number=loader.querySelector(".loader-number");
+    const began=performance.now(), duration=1050;
+    const count=now=>{
+      const t=clamp((now-began)/duration,0,1);
+      number.textContent=String(Math.round(100*ease(t)));
+      if(t<1)requestAnimationFrame(count);
+      else setTimeout(()=>{loader.classList.add("loader-out");sessionStorage.setItem("sujal-intro-seen","1");setTimeout(()=>loader.remove(),850);},120);
+    };
+    requestAnimationFrame(count);
   }
 
   // Current year in footer
