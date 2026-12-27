@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    gsap.timeline({defaults:{ease:"power4.out"}}).from(".hero-kicker",{y:18,autoAlpha:0,duration:.5}).from(".hero-index",{y:25,autoAlpha:0,duration:.55},"-=.2").from(".reference-title .hero-line",{yPercent:115,autoAlpha:0,stagger:.14,duration:.85},"-=.25").from(".hero-role,.hero-tagline",{y:24,autoAlpha:0,stagger:.12,duration:.6},"-=.35").from(".hero-actions a",{y:16,autoAlpha:0,stagger:.1,duration:.45},"-=.25").from(".hero-bottom>*",{y:12,autoAlpha:0,stagger:.08,duration:.4},"-=.2");
    if(actor){
     const left=()=>-(innerWidth-actor.getBoundingClientRect().width-innerWidth*.045);
-    const poses=[["about",left,.96,-.4],["projects",0,.9,.35],["achievements",left,.88,-.25],["leadership",0,.92,.25],["events",left,.88,-.25],["certifications",0,.86,.2],["orbit",left,.82,-.2],["skills",0,.86,.2],["contact",0,.9,0]];
+    const poses=[["about",left,.96,-.4],["projects",0,.9,.35],["achievements",left,.88,-.25],["leadership",0,.92,.25],["events",left,.88,-.25],["certifications",0,.86,.2],["orbit",left,.82,-.2],["number-strip",0,.86,0],["skills",0,.86,.2],["contact",0,.9,0]];
     gsap.set(actor,{x:0,scale:1,rotation:0,transformOrigin:"50% 100%",force3D:true});
     poses.forEach(([id,x,scale,rotation])=>{const el=document.getElementById(id);if(!el)return;gsap.to(actor,{x,scale,rotation,ease:"none",scrollTrigger:{trigger:el,start:"top 88%",end:"top 28%",scrub:1,invalidateOnRefresh:true}});});
    }
