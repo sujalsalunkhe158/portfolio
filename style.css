@@ -1949,3 +1949,18 @@ body.reference-inspired{background:var(--paper);color:var(--ink);font-family:"DM
  #orbit{grid-template-columns:1fr;padding:90px 6vw;gap:30px}#orbit .orbit-stage{width:100%}.number-strip{padding:60px 6vw}.number-cards{grid-template-columns:1fr 1fr}
  #contact h2{font-size:clamp(55px,14vw,95px);max-width:100%}footer{padding:20px 6vw;gap:15px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.character-wrap{position:absolute}}
+
+/* Final composition corrections */
+#about>.eyebrow,#leadership>.eyebrow,#events>.eyebrow,#certifications>.eyebrow{width:61%;margin-left:auto}
+#orbit .orbit-heading{position:relative;z-index:2}
+#orbit .orbit-stage{position:relative;z-index:1}
+#projects .project{padding-right:190px}
+#projects .project:before{position:absolute;left:auto;right:8px;top:26px;width:150px;height:96px;grid-column:auto;grid-row:auto;background:linear-gradient(145deg,#f01d27,#b90012);box-shadow:10px 10px 0 #111;transform:skewY(-5deg)}
+#projects .project:after{left:10px;top:39px}
+#projects .project h3,#projects .project p:not(.tech),#projects .project .tech,#projects .project a{max-width:calc(100% - 12px)}
+#about>.eyebrow{margin-bottom:18px}
+@media(max-width:680px){
+ #about>.eyebrow,#leadership>.eyebrow,#events>.eyebrow,#certifications>.eyebrow{width:100%;margin-left:0}
+ #projects .project{padding-right:0}
+ #projects .project:before{width:48px;height:48px;right:0;top:22px;opacity:.35}
+}
