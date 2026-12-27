@@ -1968,3 +1968,28 @@ body.reference-inspired{background:var(--paper);color:var(--ink);font-family:"DM
 #events:before{content:"02";position:absolute;left:7vw;top:18%;font:800 clamp(150px,28vw,390px)/.8 "Space Grotesk";letter-spacing:-.12em;color:var(--signal);opacity:.12;pointer-events:none}
 #events>*{position:relative;z-index:1}
 #number-strip{border-top:1px solid #1112}
+
+
+/* REFERENCE MATCH — full-height animated personal cutout */
+.character-wrap{
+ position:fixed!important;z-index:5!important;right:4.5vw!important;bottom:0!important;
+ width:clamp(270px,31vw,465px)!important;height:94svh!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ pointer-events:none!important;overflow:visible!important;will-change:transform!important;
+}
+#scrolling-portrait.scrolling-portrait{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center bottom!important;opacity:1!important;display:block!important;
+ transform-origin:50% 100%!important;will-change:transform!important;
+ filter:drop-shadow(0 18px 26px rgba(0,0,0,.14))!important;
+}
+@media(max-width:900px) and (min-width:681px){
+ .character-wrap{width:clamp(235px,34vw,340px)!important;height:82svh!important;right:2vw!important}
+}
+@media(max-width:680px){
+ .character-wrap{width:48vw!important;height:58svh!important;right:-2vw!important;opacity:.2!important}
+ #scrolling-portrait.scrolling-portrait{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .character-wrap{transform:none!important}
+}
