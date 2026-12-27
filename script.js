@@ -158,63 +158,98 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // GSAP + ScrollTrigger cinematic timeline. Motion is scrubbed directly by scroll position.
+  // Premium scene choreography: one pinned character travels between editorial scenes.
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     const character = document.querySelector("#scrolling-portrait");
+    const mobile = window.matchMedia("(max-width: 760px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Use numeric transform values only. Avoid animating "auto", "left" or custom properties.
     if (character && !reduce) {
-      gsap.set(character, { transformOrigin: "50% 100%", force3D: true });
-      const story = gsap.timeline({
+      gsap.set(character, { xPercent:0, x:0, y:0, scale:1, rotation:0, transformOrigin:"50% 100%", force3D:true });
+      const travel = gsap.timeline({
         scrollTrigger: {
           trigger: "main",
           start: "top top",
           end: "bottom bottom",
-          scrub: 1.15,
+          scrub: 1,
           invalidateOnRefresh: true
         }
       });
-      story
-        .to(character, { "--char-x":"0px", "--char-y":"0px", "--char-scale":1, "--char-rotate":"0deg", duration:.12, ease:"none" })
-        .to(character, { "--char-x":"-38vw", "--char-y":"-1vh", "--char-scale":.94, "--char-rotate":"-1deg", duration:.12, ease:"none" })
-        .to(character, { "--char-x":"0px", "--char-y":"1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
-        .to(character, { "--char-x":"-34vw", "--char-y":"0px", "--char-scale":.86, "--char-rotate":"-1deg", duration:.16, ease:"none" })
-        .to(character, { "--char-x":"0px", "--char-y":"-1vh", "--char-scale":.88, "--char-rotate":"1deg", duration:.16, ease:"none" })
-        .to(character, { "--char-x":"-32vw", "--char-y":"0px", "--char-scale":.84, "--char-rotate":"-1deg", duration:.12, ease:"none" })
-        .to(character, { "--char-x":"0px", "--char-y":"0px", "--char-scale":.82, "--char-rotate":"0deg", duration:.16, ease:"none" });
+      const poses = [
+        {x:0, y:0, scale:1, rotation:0},
+        {x:()=>-Math.min(innerWidth*.34,470), y:-10, scale:.92, rotation:-1},
+        {x:0, y:5, scale:.88, rotation:1},
+        {x:()=>-Math.min(innerWidth*.30,410), y:-6, scale:.86, rotation:-.8},
+        {x:0, y:0, scale:.9, rotation:.8},
+        {x:()=>-Math.min(innerWidth*.28,380), y:-5, scale:.84, rotation:-.8},
+        {x:0, y:0, scale:.82, rotation:0}
+      ];
+      poses.forEach((pose,index)=>{
+        const vars={...pose, duration:[.12,.12,.16,.16,.16,.12,.16][index], ease:"none"};
+        if(index===0) travel.to(character,vars);
+        else travel.to(character,vars);
+      });
+      // Character has a reserved foreground lane; text remains readable beneath it.
+      gsap.set(character,{position:"fixed",right:0,bottom:0,left:"auto",zIndex:14,pointerEvents:"none"});
+    }
 
-      // Depth/parallax layers move at different rates while scrolling.
-      gsap.utils.toArray(".manifesto-band,.orbit-section,.reference-contact").forEach((panel) => {
-        const heading=panel.querySelector("h2");
-        if(heading) gsap.fromTo(heading,{y:70,opacity:.45},{y:0,opacity:1,ease:"none",scrollTrigger:{trigger:panel,start:"top 85%",end:"center center",scrub:.7}});
+    // Scroll-scrubbed section parallax and oversized typography.
+    gsap.utils.toArray(".manifesto-band,.orbit-section,.reference-contact").forEach(panel=>{
+      const heading=panel.querySelector("h2");
+      if(heading && !reduce){
+        gsap.fromTo(heading,{y:85,scale:.94,autoAlpha:.55},{y:0,scale:1,autoAlpha:1,ease:"none",
+          scrollTrigger:{trigger:panel,start:"top bottom",end:"center center",scrub:.8}});
+      }
+    });
+
+    // Per-element reveals, staggered across the scroll journey.
+    if(!reduce){
+      gsap.utils.toArray(".hero-index,.reference-title .hero-line,.hero-role,.hero-actions,.hero-bottom").forEach((el,i)=>{
+        gsap.fromTo(el,{y:48,autoAlpha:0,clipPath:"inset(0 0 100% 0)"},{y:0,autoAlpha:1,clipPath:"inset(0 0 0% 0)",duration:1,ease:"power3.out",delay:i*.08});
+      });
+      gsap.utils.toArray(".section .eyebrow,.section h2,.about-intro p,.about-detail,.about-stats > div,.project,.achievement-card,.leadership-facts > div,.skill-list span,.certificate-card,.social-links a").forEach(el=>{
+        gsap.fromTo(el,{y:42,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,ease:"power3.out",
+          scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+      });
+    } else {
+      gsap.set(".motion-reveal",{clearProps:"all"});
+    }
+
+    // Hover depth on desktop only; touch devices retain simple tap interactions.
+    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce){
+      gsap.utils.toArray(".project,.achievement-card,.certificate-card").forEach(el=>{
+        el.addEventListener("pointerenter",()=>gsap.to(el,{y:-9,duration:.32,ease:"power2.out",overwrite:true}));
+        el.addEventListener("pointerleave",()=>gsap.to(el,{y:0,duration:.4,ease:"power2.out",overwrite:true}));
+      });
+      const cursor=document.createElement("div");
+      cursor.className="custom-cursor";
+      cursor.setAttribute("aria-hidden","true");
+      document.body.appendChild(cursor);
+      window.addEventListener("pointermove",e=>gsap.to(cursor,{x:e.clientX,y:e.clientY,duration:.18,ease:"power2.out",overwrite:true}),{passive:true});
+      document.querySelectorAll("a,button").forEach(el=>{
+        el.addEventListener("pointerenter",()=>cursor.classList.add("cursor-active"));
+        el.addEventListener("pointerleave",()=>cursor.classList.remove("cursor-active"));
       });
     }
 
-    // Staggered, per-element entrances; no all-at-once page-load animation.
-    gsap.utils.toArray(".section .eyebrow,.section h2,.about-intro p,.about-detail,.about-stats > div,.project,.achievement-card,.leadership-facts > div,.skill-list span,.certificate-card,.social-links a").forEach((el) => {
-      gsap.fromTo(el,{y:38,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
-    });
-    gsap.utils.toArray(".project,.achievement-card,.certificate-card").forEach((el)=>{
-      el.addEventListener("mouseenter",()=>gsap.to(el,{y:-8,duration:.3,ease:"power2.out"}));
-      el.addEventListener("mouseleave",()=>gsap.to(el,{y:0,duration:.35,ease:"power2.out"}));
-    });
-    // Reference-style opening counter, played once per browser session.
-    if (!reduce && !sessionStorage.getItem("sujal-intro-seen")) {
+    // Brief 0–100 intro, once per tab session; reduced-motion users skip it.
+    if(!reduce && !sessionStorage.getItem("sujal-intro-seen")){
       const intro=document.createElement("div");
       intro.className="cinematic-loader";
       intro.setAttribute("role","status");
       intro.setAttribute("aria-label","Portfolio loading");
-      intro.innerHTML='<div class="loader-topline">SUJAL SALUNKHE / PORTFOLIO <span>2026</span></div><div class="loader-number">0</div><div class="loader-bottomline">AIML STUDENT · DEVELOPER · BUILDER</div>';
+      intro.innerHTML='<div class="loader-topline">SUJAL SALUNKHE / PORTFOLIO <span>2026</span></div><div class="loader-number">0</div><div class="loader-bottomline">BUILDING INTELLIGENCE · CREATING IMPACT</div>';
       document.body.appendChild(intro);
-      const number=intro.querySelector(".loader-number");
-      const count={value:0};
-      gsap.to(count,{value:100,duration:1.25,ease:"power2.inOut",onUpdate:()=>number.textContent=Math.round(count.value),onComplete:()=>{
-        gsap.to(intro,{yPercent:-105,duration:.85,ease:"power4.inOut",delay:.18,onComplete:()=>intro.remove()});
+      const counter={value:0}, number=intro.querySelector(".loader-number");
+      gsap.to(counter,{value:100,duration:1.05,ease:"power2.inOut",onUpdate:()=>number.textContent=Math.round(counter.value),onComplete:()=>{
+        gsap.to(intro,{yPercent:-105,duration:.8,ease:"power4.inOut",delay:.12,onComplete:()=>intro.remove()});
         sessionStorage.setItem("sujal-intro-seen","1");
       }});
     }
     ScrollTrigger.refresh();
+    window.addEventListener("load",()=>ScrollTrigger.refresh(),{once:true});
   }
 
   // Current year in footer
