@@ -1548,3 +1548,45 @@ body[data-active-section="contact"] .scrolling-portrait{opacity:1;left:50%;right
  .reference-hero .hero-main{min-height:55vh;align-content:start}
  .scrolling-portrait{height:52vh;bottom:0}
 }
+
+/* Scroll choreography refinement: reserve content space and keep portrait clear */
+.reference-hero .hero-copy{max-width:62%;padding-right:2vw}
+.scrolling-portrait{
+  width:clamp(190px,22vw,310px);
+  height:min(78vh,780px);
+  transition:opacity .45s ease,transform .9s cubic-bezier(.22,.75,.2,1),left .9s cubic-bezier(.22,.75,.2,1),right .9s cubic-bezier(.22,.75,.2,1);
+}
+body[data-active-section="home"] .scrolling-portrait{right:4vw;left:auto;transform:translate3d(0,0,0) scale(1)}
+body[data-active-section="about"] .scrolling-portrait{right:3vw;left:auto;transform:translate3d(0,0,0) scale(.9)}
+body[data-active-section="projects"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.88)}
+body[data-active-section="achievements"] .scrolling-portrait{left:2vw;right:auto;transform:translate3d(0,0,0) scale(.86)}
+body[data-active-section="leadership"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.9)}
+body[data-active-section="events"] .scrolling-portrait{left:2vw;right:auto;transform:translate3d(0,0,0) scale(.84)}
+body[data-active-section="certifications"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.86)}
+body[data-active-section="orbit"] .scrolling-portrait{left:2vw;right:auto;transform:translate3d(0,0,0) scale(.84)}
+body[data-active-section="skills"] .scrolling-portrait{right:2vw;left:auto;transform:translate3d(0,0,0) scale(.86)}
+body[data-active-section="contact"] .scrolling-portrait{left:50%;right:auto;transform:translate3d(-50%,0,0) scale(.78)}
+/* Keep text and counters readable when the person occupies the left edge. */
+body[data-active-section="achievements"] .achievement-grid,
+body[data-active-section="events"] .events-grid,
+body[data-active-section="orbit"] .orbit-heading{padding-left:clamp(130px,18vw,230px)}
+body[data-active-section="events"] .events-grid{padding-left:clamp(130px,18vw,230px)}
+.number-cards{position:relative;z-index:9}
+.number-cards article{position:relative;z-index:9}
+@media(max-width:760px){
+ .reference-hero .hero-copy{max-width:100%;padding-right:0}
+ .scrolling-portrait{width:clamp(145px,36vw,205px);height:48vh}
+ body[data-active-section="about"] .scrolling-portrait,
+ body[data-active-section="projects"] .scrolling-portrait,
+ body[data-active-section="leadership"] .scrolling-portrait,
+ body[data-active-section="certifications"] .scrolling-portrait,
+ body[data-active-section="skills"] .scrolling-portrait{right:0;left:auto;opacity:.25}
+ body[data-active-section="achievements"] .scrolling-portrait,
+ body[data-active-section="events"] .scrolling-portrait,
+ body[data-active-section="orbit"] .scrolling-portrait{left:0;right:auto;opacity:.25}
+ body[data-active-section="achievements"] .achievement-grid,
+ body[data-active-section="events"] .events-grid,
+ body[data-active-section="orbit"] .orbit-heading{padding-left:0}
+ .number-cards{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){.scrolling-portrait{transition:none!important}}
