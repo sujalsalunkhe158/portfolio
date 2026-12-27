@@ -782,3 +782,113 @@ footer {
         margin-top: 45px;
     }
 }
+
+
+/* PROJECTS GRID UPGRADE */
+.projects-intro {
+    max-width: 660px;
+    margin: -10px 0 42px;
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 34px;
+    border-top: 1px solid #c9c5be;
+}
+
+.project-grid .project {
+    min-width: 0;
+    padding: 32px 0 38px;
+    border-top: 0;
+    border-bottom: 1px solid #c9c5be;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.project-grid .project:hover {
+    padding-left: 0;
+    transform: translateY(-4px);
+}
+
+.project-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.project-topline > span:first-child {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.project-status {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: 9px !important;
+    letter-spacing: 1px !important;
+}
+
+.status-live { color: #247348 !important; }
+.status-prototype { color: #8a6418 !important; }
+.status-concept { color: #777 !important; }
+
+.project-grid .project h3 {
+    font-size: clamp(27px, 3.2vw, 42px);
+    line-height: 1.08;
+    margin: 22px 0 14px;
+    overflow-wrap: anywhere;
+}
+
+.project-grid .project > p:not(.tech) {
+    max-width: 560px;
+    min-height: 82px;
+    color: #62605c;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.project-grid .project .tech {
+    margin-top: 22px;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.8;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.project-grid .project a {
+    display: inline-block;
+    margin-top: 18px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.project-grid .project-wide {
+    grid-column: 1 / -1;
+}
+
+.project-grid .project-wide > p:not(.tech) {
+    min-height: 0;
+    max-width: 760px;
+}
+
+@media (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .project-grid .project-wide {
+        grid-column: auto;
+    }
+    .project-grid .project > p:not(.tech) {
+        min-height: 0;
+    }
+}
