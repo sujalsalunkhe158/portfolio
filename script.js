@@ -71,11 +71,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Active navigation state
   const sections = document.querySelectorAll("main section[id]");
+  document.body.dataset.activeSection = "home";
   const navLinks = document.querySelectorAll(".navbar nav a");
   if ("IntersectionObserver" in window) {
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          document.body.dataset.activeSection = entry.target.id;
           navLinks.forEach(link => {
             link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
           });
