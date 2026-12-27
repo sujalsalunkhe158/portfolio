@@ -199,6 +199,21 @@ document.addEventListener("DOMContentLoaded", () => {
       el.addEventListener("mouseenter",()=>gsap.to(el,{y:-8,duration:.3,ease:"power2.out"}));
       el.addEventListener("mouseleave",()=>gsap.to(el,{y:0,duration:.35,ease:"power2.out"}));
     });
+    // Reference-style opening counter, played once per browser session.
+    if (!reduce && !sessionStorage.getItem("sujal-intro-seen")) {
+      const intro=document.createElement("div");
+      intro.className="cinematic-loader";
+      intro.setAttribute("role","status");
+      intro.setAttribute("aria-label","Portfolio loading");
+      intro.innerHTML='<div class="loader-topline">SUJAL SALUNKHE / PORTFOLIO <span>2026</span></div><div class="loader-number">0</div><div class="loader-bottomline">AIML STUDENT · DEVELOPER · BUILDER</div>';
+      document.body.appendChild(intro);
+      const number=intro.querySelector(".loader-number");
+      const count={value:0};
+      gsap.to(count,{value:100,duration:1.25,ease:"power2.inOut",onUpdate:()=>number.textContent=Math.round(count.value),onComplete:()=>{
+        gsap.to(intro,{yPercent:-105,duration:.85,ease:"power4.inOut",delay:.18,onComplete:()=>intro.remove()});
+        sessionStorage.setItem("sujal-intro-seen","1");
+      }});
+    }
     ScrollTrigger.refresh();
   }
 
