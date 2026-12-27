@@ -69,21 +69,22 @@ document.addEventListener("DOMContentLoaded", () => {
     numberElements.forEach(element => numberObserver.observe(element));
   }
 
-  // Active navigation state
+  // One observer controls both navigation and the floating portrait.
   const sections = document.querySelectorAll("main section[id]");
-  document.body.dataset.activeSection = "home";
   const navLinks = document.querySelectorAll(".navbar nav a");
+  document.body.dataset.activeSection = "home";
   if ("IntersectionObserver" in window) {
+    const visibleSections = new Map();
     const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          document.body.dataset.activeSection = entry.target.id;
-          navLinks.forEach(link => {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-          });
-        }
+      entries.forEach(entry => visibleSections.set(entry.target.id, entry.intersectionRatio));
+      let activeId = "home";
+      let highest = 0;
+      visibleSections.forEach((ratio, id) => {
+        if (ratio > highest) { highest = ratio; activeId = id; }
       });
-    }, { threshold: 0.35 });
+      document.body.dataset.activeSection = activeId;
+      navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + activeId));
+    }, { threshold: [0, .12, .25, .4, .55, .7], rootMargin: "-14% 0px -14% 0px" });
     sections.forEach(section => sectionObserver.observe(section));
   }
 
@@ -126,20 +127,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  // Animated opening counter and loader exit.
-  const loader = document.querySelector(".intro-loader");
-  if (loader) {
-    const counter = loader.querySelector(".intro-loader-number");
-    const started = performance.now();
-    const duration = reduceMotion ? 0 : 1450;
-    const countTick = now => {
-      const t = duration ? Math.min((now-started)/duration,1) : 1;
-      counter.textContent = String(Math.round(100*(1-Math.pow(1-t,3))));
-      if(t<1) requestAnimationFrame(countTick);
-      else window.setTimeout(()=>loader.classList.add("is-done"), reduceMotion?0:350);
-    };
-    requestAnimationFrame(countTick);
-  }
   // Count-up cards when visible, plus animate the decorative progress bar.
   const countCards = document.querySelectorAll(".number-cards [data-count-to]");
   const countCard = el => {
@@ -169,24 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
     portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
   }
 
-
-  // Move the same transparent full-body portrait between page sections.
-  const floatingPortrait = document.getElementById("scrolling-portrait");
-  const choreographySections = document.querySelectorAll("main section[id]");
-  if (floatingPortrait && "IntersectionObserver" in window) {
-    const sectionVisibility = new Map();
-    const portraitObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => sectionVisibility.set(entry.target.id, entry.intersectionRatio));
-      let activeId = "", highest = 0;
-      sectionVisibility.forEach((ratio, id) => {
-        if (ratio > highest) { highest = ratio; activeId = id; }
-      });
-      if (activeId) document.body.dataset.activeSection = activeId;
-    }, { threshold: [0, .15, .3, .45, .6, .75], rootMargin: "-12% 0px -12% 0px" });
-    choreographySections.forEach(section => portraitObserver.observe(section));
-  } else if (floatingPortrait) {
-    document.body.dataset.activeSection = "home";
-  }
 
   // Current year in footer
   const footer = document.querySelector("footer p");
