@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Instagram, Mail, Menu, X } from "lucide-react";
 import { gsap } from "gsap";
@@ -32,7 +32,6 @@ const certificates = [
 const skills = ["C","C++","Python","Java","HTML","CSS","JavaScript","React","Next.js","Flask","AI / Machine Learning","Generative AI","MySQL","PostgreSQL","Supabase","Git & GitHub","WordPress"];
 
 export default function Home() {
-  const actor = useRef<HTMLDivElement>(null);
   const [menuOpen,setMenuOpen] = useState(false);
   const [activeCert,setActiveCert] = useState<string|null>(null);
 
@@ -52,41 +51,6 @@ export default function Home() {
         .from(".hero-sub,.hero-actions",{y:22,autoAlpha:0,stagger:.12,duration:.6},"-=.4")
         .from(".hero-foot > *",{y:14,autoAlpha:0,stagger:.1,duration:.45},"-=.25");
 
-      const poses = [
-        {id:"hero",x:"right",s:1.02,r:0},{id:"about",x:"left",s:1.08,r:-.6},
-        {id:"projects",x:"right",s:.98,r:.5},{id:"milestones",x:"left",s:1.02,r:-.4},
-        {id:"community",x:"left",s:1.04,r:-.3},{id:"certificates",x:"right",s:.95,r:.3},
-        {id:"orbit",x:"center",s:1.03,r:0},{id:"skills",x:"left",s:.98,r:-.3},
-        {id:"contact",x:"center",s:1.08,r:0}
-      ];
-      const el = actor.current;
-      if (el && window.innerWidth > 760) {
-        const getX = (side:string) => {
-          const width = el.getBoundingClientRect().width;
-          const base = window.innerWidth - width - window.innerWidth*.045;
-          const target = side==="left" ? window.innerWidth*.045 : side==="center" ? (window.innerWidth-width)/2 : window.innerWidth-width-window.innerWidth*.045;
-          return target-base;
-        };
-        const measure = () => {
-          const points = poses.map(p => {
-            const section = document.getElementById(p.id);
-            return section ? {...p,at:section.offsetTop + section.offsetHeight*.28} : null;
-          }).filter(Boolean) as (typeof poses[number] & {at:number})[];
-          const draw = () => {
-            const y = window.scrollY;
-            let a=points[0], b=points[points.length-1], t=0;
-            if(y<=a.at)b=a;
-            else if(y>=b.at)a=b;
-            else for(let i=0;i<points.length-1;i++) if(y>=points[i].at&&y<=points[i+1].at){a=points[i];b=points[i+1];t=(y-a.at)/(b.at-a.at);break;}
-            const mix=(v:number,w:number)=>gsap.utils.interpolate(v,w,t);
-            gsap.set(el,{x:mix(getX(a.x),getX(b.x)),scale:mix(a.s,b.s),rotation:mix(a.r,b.r),transformOrigin:"50% 100%"});
-          };
-          draw();
-          ScrollTrigger.create({trigger:document.body,start:"top top",end:"bottom bottom",onUpdate:draw,onRefresh:draw});
-        };
-        measure();
-        ScrollTrigger.addEventListener("refreshInit",measure);
-      }
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach(node => {
         gsap.from(node,{y:48,autoAlpha:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:node,start:"top 84%",once:true}});
@@ -110,7 +74,6 @@ export default function Home() {
 
   return <>
     <div className="grain" aria-hidden="true" />
-    <div className="portrait" ref={actor} aria-hidden="true"><Image src="/assets/sujal-walk-cycle.webp" alt="" fill priority sizes="(max-width:760px) 48vw, 34vw" /></div>
     <header className="nav">
       <a href="#hero" className="brand">SUJAL<span>.</span></a>
       <nav className={menuOpen?"nav-links open":"nav-links"}>
